@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two ladders · The S-matrix Bootstrap</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="common.css">
+<script src="data.js"></script>
+<script src="common.js"></script>
+<style>
+  .rung { cursor: pointer; } .rung:hover .box, .rung.sel .box { stroke: var(--ink); stroke-width: 2; }
+  .flag, .bridge { cursor: pointer; } .flag:hover .tag { stroke-width: 2.5; }
+  .bridge:hover .deck { stroke-width: 7; }
+  #panel .lean-stats { font: 13px system-ui, sans-serif; margin: 10px 0; }
+  #panel .thm-link { display: block; margin: 4px 0; font: 14px system-ui, sans-serif; color: var(--hyp); cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+  #panel .files { font: 12px/1.7 system-ui, sans-serif; }
+  #panel .paper { font: 600 12px system-ui, sans-serif; color: var(--part); border: 1px solid var(--part); border-radius: 10px; padding: 1px 7px; margin-right: 4px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Two ladders to the S-matrix</h1>
+  <div class="sub">The project as two climbs. Click a rung, a flag or the bridge.</div>
+  <nav class="sketches"><a href="../">← smatrixbootstrap.com</a><a class="on" href="index.html">Two ladders</a><a href="constellation.html">Constellation</a><a href="tree.html">What a theorem rests on</a></nav>
+</header>
+<div class="legend">
+  <span><i style="background:var(--done)"></i>done (no gap, reviewed, in the main build)</span><span><i style="background:#6fae8f"></i>built, review pending</span><span><i style="background:var(--part)"></i>in progress</span><span><i style="background:var(--todo)"></i>not started</span>
+  <span>⚑ a headline theorem</span><span style="color:var(--bridge)">▬ the bridge: a theorem joining the two ladders</span>
+  <span class="stamp" id="stamp"></span>
+</div>
+<main>
+  <div id="stage"><svg id="svg" viewBox="0 0 1100 850" style="width:100%;height:auto;max-height:calc(100vh - 150px);display:block;margin:auto"></svg></div>
+  <aside id="panel"></aside>
+</main>
+<script>
+const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('svg'), panel = document.getElementById('panel');
+document.getElementById('stamp').textContent = 'Status and sentences checked by the lab, 28 November, 21:20.';
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  (parent || svg).appendChild(e); return e;
+}
+const FILL = { done: 'var(--done)', built: '#6fae8f', part: 'var(--part)', todo: 'var(--todo)' };
+const WORD = { done: 'done: in Lean with no gap, independently reviewed, in the main build', built: 'in the main build, but not yet independently reviewed', part: 'in progress: part of the rung is done', todo: 'not started' };
+
+// ---- the rungs, with what each says in plain words (checked by the lab, 28 November) ----
+const A = D.ladders.A.rungs, B = D.ladders.B.rungs;
+const WORDS = {
+  A1: 'Minkowski space-time and its symmetries (translations, rotations, boosts), written down as objects Lean can check.',
+  A2: 'The Wightman axioms for one neutral scalar field: a Hilbert space, a field, a vacuum, positive energy, locality, and symmetry under the Poincaré group. Added as separate hypotheses: a mass gap (above the vacuum the spectrum starts with one particle of mass m > 0, and the continuum of several particles starts at 2m) and the strength Z of the one-particle pole.',
+  A3: 'The free massive field satisfies every axiom, in every dimension 1+s. So the axioms are consistent: at least one theory obeys them.',
+  A4: 'The vacuum expectation values ⟨φ(x₁)…φ(xₙ)⟩ of the field, as tempered distributions, and their first properties: invariance under translations and Lorentz transformations, hermiticity, positivity, locality, and a support in momentum space fixed by the energy spectrum.',
+  A5: 'These functions continue analytically to complex points (the forward tube; any dimension). In 1+1 dimensions the continuation is carried further (the extended tube, with its real Jost points), and from it follows the PCT theorem: the reflection of space and time, together with complex conjugation, is a symmetry.',
+  A6: 'States with exactly one particle: the field creates them from the vacuum, with the right mass and the right symmetry. The strength Z of the one-particle pole of the two-point function is defined here.',
+  A7: 'Haag–Ruelle theory in 1+1 dimensions: from one-particle states, build the incoming and the outgoing states of two particles, as limits at large negative and positive times. The two-particle S-matrix compares the two. States of three or more particles are not built.',
+  A8: 'In 1+1 dimensions the two-particle to two-particle part of the S-matrix acts as multiplication by one function S(θ) of the rapidity difference, and |S(θ)| ≤ 1. Also proved: |S| = 1 on a set of rapidities exactly when the incoming and the outgoing two-particle states over it span the same space; and the reduction formula, which writes an S-matrix element as its free value minus a time integral of the current.',
+  A9: 'Goal: analyticity of the two-particle amplitude in the energy, derived from the axioms. Not reached. In place so far: the general tools (analyticity in a tube for functions that vanish outside the light cone; function theory on the rapidity strip) and the first link of the chain (the forward matrix element of two currents between one-particle states exists, and is a smooth function of the momenta). The last step, from an off-shell amplitude to the physical one, is an open problem. <span class="paper">Proved on paper; not in Lean:</span> an off-shell version of the forward amplitude is analytic in the whole rapidity strip, from the axioms.',
+  A10: 'Goal: dispersion relations, and crossing: the amplitude for one process is the analytic continuation of the amplitude for the crossed one.',
+  A11: 'Goal: from unitarity and positivity, bounds on how fast amplitudes may grow (Martin, Froissart). These are statements in 3+1 dimensions.',
+  A12: 'Goal: analyticity beyond what the axioms are known to give, towards maximal analyticity.',
+  B1: 'Assume S(θ) is analytic in the strip 0 < Im θ < π except for the pole of a bound state of the same mass m as the scattered particles, continuous up to the edges, of moderate growth, with crossing S(iπ − θ) = S(θ) and real analyticity, and with |S| ≤ 1 on the real line. Then the coupling of the bound state is bounded: |g²| ≤ 12√3 m⁴. The bound is reached only by one explicit amplitude (a single CDD factor, up to a sign).',
+  B2: 'The maximum principle on the strip when S on the edges is only a distribution: if the boundary values are, away from finitely many points, functions bounded by 1 almost everywhere, and S has moderate growth, then |S| ≤ 1 inside the strip (with the usual factors for poles), and S tends to its boundary values at almost every point.',
+  B3: 'Where |S| = 1 on an interval (only elastic scattering), S continues through it to a second sheet; the continuation is unique. Poles on one sheet are zeros on the other.',
+  B4: 'With crossing, the two sheets glue into one function on the rapidity plane cut along the inelastic parts of the lines Im θ = 0, ±π, ±2π, …; it is periodic under θ → θ + 2πi. If |S| = 1 on the whole real line, there is no cut and the function lives on the whole plane.',
+  B5: 'If |S| = 1 on the whole real line (purely elastic scattering), with crossing, moderate growth and finitely many zeros and poles in the strip, then S is a finite product of CDD factors times e<sup>ic sinh θ</sup> with c ≥ 0, times a constant of modulus one (a sign, if S is also real analytic). Finiteness is needed: there is a counterexample without it.',
+  B6: 'Above a production threshold |S|² equals an absorption function F, given as an input. Then S continues below the real line in two ways, through the elastic side and through the inelastic side; the two continuations differ by the factor F, so one turn around the threshold sends S to S/F. Depending on F there are two sheets or infinitely many; an explicit amplitude with a logarithmic threshold has infinitely many.',
+  B10: 'Several production thresholds at once, each with an absorption F<sub>j</sub> that is a single-valued function: every sheet is S times a product of integer powers of the F<sub>j</sub>, and the turns around different thresholds commute.',
+  B11: 'Absorptions that are not single-valued, and the global picture of all sheets. Done so far, for two thresholds: the turns, the criterion for them to commute, and an explicit amplitude where they do not. The general case and the global picture are not started in Lean.',
+  B12: 'All production cuts at once, with the absorptions as inputs: S continues through every cut exactly when every absorption does, and the turns form a group that is in general not commutative. <span class="paper">Proved on paper; not in Lean.</span>',
+  B13: 'The same programme in 3+1 dimensions: on hold.',
+};
+const rungs = {};
+A.forEach(([n, t, st], i) => rungs['A' + n] = { key: 'A' + n, side: 'A', num: n, title: t, st, row: i + 1 });
+const SUB = [['B1', 'The strip: the coupling bound'], ['B2', 'Boundary values as distributions'],
+  ['B3', 'Reflection and the second sheet'], ['B4', 'Two sheets: the whole rapidity plane'],
+  ['B5', 'Purely elastic amplitudes: the classification'], ['B6', 'Inelasticity: absorption and thresholds']];
+SUB.forEach(([k, t], i) => rungs[k] = { key: k, side: 'B', num: '', title: t, st: k === 'B1' ? 'built' : B[0][2], row: i + 1, group: true });
+B.slice(1).forEach(([n, t, st], i) => rungs['B' + n] = { key: 'B' + n, side: 'B', num: n, title: t, st, row: SUB.length + 1 + i });
+
+// which Lean files belong to which rung (by folder, and by file for the shared folders)
+const R8 = ['TwoBody', 'Multiplier', 'Reduction', 'SFunction', 'Elastic', 'Bridge', 'ForwardForm', 'ForwardFormTranslation'];
+const BYFILE = { Structures: 'B3', Reflection: 'B3', SecondSheet: 'B3', SheetComplements: 'B3',
+  TwoSheets: 'B4', TwoSheetsComplements: 'B4', WindowTwoSheets: 'B6', Turns: 'B6',
+  Blaschke: 'B5', BlaschkeComplements: 'B5', PurelyElastic: 'B5', PurelyElasticComplements: 'B5', ElasticClassification: 'B5', ElasticComplements: 'B5', StripHarmonic: 'B5', StripHarmonicComplements: 'B5', FiniteDivisorUsed: 'B5',
+  AbsorptionReflection: 'B6', AbsorptionComplements: 'B6', ThresholdMonodromy: 'B6', LogThresholdModel: 'B6', LogThresholdSheets: 'B6', ThresholdNormalForm: 'B6', ManyThresholds: 'B10' };
+function rungOf(m, v) {
+  const f = m.split('.').pop();
+  switch (v.area) {
+    case 'Axioms': return ['Minkowski', 'Boost'].includes(f) ? 'A1' : 'A2';
+    case 'FreeField': case 'WickField': return 'A3';
+    case 'WightmanFunctions': return 'A4';
+    case 'Tube': case 'Analyticity': return 'A5';
+    case 'Causal': return 'A9';
+    case 'OneParticle': return 'A6';
+    case 'Scattering': return R8.includes(f) ? 'A8' : 'A7';
+    case 'EdgeOfWedge': return 'A9';
+    case 'Strip': return 'B1';
+    case 'StripDist': return 'B2';
+    case 'Conditional': return BYFILE[f] || 'B6';
+  }
+}
+Object.values(rungs).forEach(r => r.files = []);
+Object.entries(D.modules).forEach(([m, v]) => { const k = rungOf(m, v); if (k) rungs[k].files.push([m, v]); });
+const NOTE = {
+  A3: 'A second model is being built (the free field plus a cubic Wick term): its field is in the main build; that it satisfies the axioms is not yet proved.',
+  A9: 'The edge-of-the-wedge files were written early and parked here by the lab; one statement (Theorem D) still has an open step. The files on causal distributions (splitting a commutator into retarded and advanced parts) are being written.',
+  B1: 'The written proof of this bound is refereed and audited; the Lean files are built and in the main build, but their statements have not yet been independently reviewed. The lab has queued that review.',
+  B2: 'What is proved here is the maximum principle; the coupling bound itself is not stated for distributional boundary values.',
+};
+const FLAG = { 'SMatrix.FreeField.exists_isWightman_one': ['A3', 'the axioms have a model'], 'SMatrix.Analyticity.pctTheoremOne_of_bundles': ['A5', 'PCT'],
+  'SMatrix.Scattering.norm_sFun_le': ['A8', '|S| ≤ 1'], 'SMatrix.Strip.norm_coupling_le_of_mass': ['B1', 'coupling bound'],
+  'SMatrix.Conditional.elastic_classification_of_crossing': ['B5', 'classification'] };
+const headOf = n => D.headlines.find(h => h.name === n);
+
+// ---- geometry ----
+const ROW = 56, Y0 = 760, H = 44, W = 250, XA = 230, XB = 660;
+const yOf = r => Y0 - (r.row - 1) * ROW;
+const xOf = r => r.side === 'A' ? XA : XB;
+
+// mountains: two peaks with a soft gradient and snow
+const defs = el('defs', {});
+const lg = el('linearGradient', { id: 'mt', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+el('stop', { offset: '0', 'stop-color': 'var(--muted)', 'stop-opacity': .38 }, lg);
+el('stop', { offset: '1', 'stop-color': 'var(--muted)', 'stop-opacity': .05 }, lg);
+el('path', { d: 'M40 850 L170 470 L355 40 L520 330 L590 290 L785 130 L990 520 L1100 850 Z', fill: 'url(#mt)' });
+el('path', { d: 'M355 40 L394 124 L372 112 L355 128 L336 108 L318 120 Z', fill: 'var(--panel)', opacity: .9 });
+el('path', { d: 'M785 130 L825 218 L801 206 L785 222 L769 204 L749 210 Z', fill: 'var(--panel)', opacity: .9 });
+el('text', { x: 355, y: 28, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'the S-matrix from the axioms');
+el('text', { x: 785, y: 118, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'maximal analyticity');
+
+// ladder rails and titles
+[['A', XA, 12], ['B', XB, SUB.length + B.length - 1]].forEach(([s, x, n]) => {
+  const top = Y0 - (n - 1) * ROW - 14;
+  el('line', { x1: x - 7, y1: Y0 + H + 10, x2: x - 7, y2: top, stroke: 'var(--muted)', 'stroke-width': 4, 'stroke-linecap': 'round' });
+  el('line', { x1: x + W + 7, y1: Y0 + H + 10, x2: x + W + 7, y2: top, stroke: 'var(--muted)', 'stroke-width': 4, 'stroke-linecap': 'round' });
+  el('text', { x: x + W / 2, y: Y0 + H + 34, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700 }, null, D.ladders[s].title);
+});
+
+// rungs
+Object.values(rungs).forEach(r => {
+  const x = xOf(r), y = yOf(r), g = el('g', { class: 'rung' });
+  el('rect', { class: 'box', x, y, width: W, height: H, rx: 7, fill: FILL[r.st], 'fill-opacity': r.st === 'todo' ? .3 : .9 }, g);
+  const tcol = r.st === 'todo' ? 'var(--ink)' : '#fff';
+  const fo = el('foreignObject', { x: x + 8, y: y + 4, width: W - 14, height: H - 6 }, g);
+  fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" style="font:12.5px/1.25 system-ui,sans-serif;color:${tcol}"><b style="display:inline-block;min-width:22px">${r.num}</b>${r.title}</div>`;
+  const fr = r.files.filter(([, v]) => v.inRoot);
+  if (fr.length) el('text', { x: x + W - 8, y: y + H - 6, 'text-anchor': 'end', 'font-size': 10.5, style: `fill:${tcol};opacity:.85` }, g,
+    `${fr.length} file${fr.length > 1 ? 's' : ''} · ${fmt(fr.reduce((t, [, v]) => t + v.theorems, 0))} theorems`);
+  g.addEventListener('click', () => showRung(r, g));
+  r.g = g;
+});
+// bracket "1–9" for the six sub-rungs of the right ladder
+{ const yb = yOf(rungs.B1) + H, yt = yOf(rungs.B6), xb = XB + W + 20;
+  el('path', { d: `M${xb - 6} ${yb} h6 V${yt} h-6`, fill: 'none', stroke: 'var(--done)', 'stroke-width': 2 });
+  el('text', { x: xb + 6, y: (yb + yt) / 2 + 5, 'font-size': 14, 'font-weight': 700, style: 'fill:var(--done)' }, null, '1–9'); }
+
+// flags: headline theorems planted on their rung (outside the ladder)
+Object.entries(FLAG).forEach(([name, [k, label]]) => {
+  const r = rungs[k], h = headOf(name); if (!h) return;
+  const left = r.side === 'A', y = yOf(r) + H / 2;
+  const x0 = left ? XA - 7 : XB + W + 54;
+  const w = 16 + label.length * 7.2, xt = left ? x0 - 18 - w : x0 + 18;
+  const g = el('g', { class: 'flag' });
+  el('line', { x1: x0, y1: y, x2: left ? xt + w : xt, y2: y, stroke: 'var(--hyp)', 'stroke-width': 2 }, g);
+  el('rect', { class: 'tag', x: xt, y: y - 13, width: w, height: 26, rx: 13, fill: 'var(--panel)', stroke: 'var(--hyp)', 'stroke-width': 1.5 }, g);
+  el('text', { x: xt + w / 2, y: y + 4.5, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, style: 'fill:var(--hyp)' }, g, '⚑ ' + label);
+  g.addEventListener('click', () => { select(null); renderHeadline(panel, h); });
+});
+
+// the bridge: from rung 8 (left) to the classification (right), a rope bridge with planks
+{
+  const bh = headOf('SMatrix.Scattering.unitarityBoundOn_of_isBoundaryAmplitude');
+  const x1 = XA + W + 7, y1 = yOf(rungs.A8) + H / 2, x2 = XB - 7, y2 = yOf(rungs.B5) + H / 2;
+  const cx = (x1 + x2) / 2, cy = Math.max(y1, y2) + 30;
+  const q = t => [(1 - t) * (1 - t) * x1 + 2 * t * (1 - t) * cx + t * t * x2, (1 - t) * (1 - t) * y1 + 2 * t * (1 - t) * cy + t * t * y2];
+  const g = el('g', { class: 'bridge' });
+  el('rect', { x: Math.min(x1, x2), y: Math.min(y1, y2) - 30, width: Math.abs(x2 - x1), height: Math.abs(y2 - y1) + 110, fill: 'transparent' }, g);
+  el('path', { class: 'deck', d: `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`, fill: 'none', stroke: 'var(--bridge)', 'stroke-width': 5, 'stroke-linecap': 'round' }, g);
+  el('path', { d: `M${x1} ${y1 - 20} Q${cx} ${cy - 20} ${x2} ${y2 - 20}`, fill: 'none', stroke: 'var(--bridge)', 'stroke-width': 1.8 }, g);
+  for (let i = 1; i < 12; i++) {
+    const [px, py] = q(i / 12);
+    el('line', { x1: px, y1: py, x2: px, y2: py - 20, stroke: 'var(--bridge)', 'stroke-width': 1.2 }, g);
+    el('line', { x1: px - 4, y1: py + 1, x2: px + 4, y2: py + 1, stroke: 'var(--bridge)', 'stroke-width': 3 }, g);
+  }
+  const [mx, my] = q(.5);
+  el('rect', { x: mx - 52, y: my - 58, width: 104, height: 24, rx: 12, fill: 'var(--bridge)' }, g);
+  el('text', { x: mx, y: my - 41.5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, style: 'fill:#fff' }, g, 'the bridge');
+  g.addEventListener('click', () => { select(null); renderHeadline(panel, bh); });
+}
+
+function select(g) { document.querySelectorAll('.rung.sel').forEach(x => x.classList.remove('sel')); if (g) g.classList.add('sel'); }
+function showRung(r, g) {
+  select(g);
+  const files = r.files.sort((a, b) => b[1].lines - a[1].lines);
+  const th = files.reduce((t, [, v]) => t + v.theorems, 0), inRoot = files.filter(([, v]) => v.inRoot).length;
+  const flags = Object.entries(FLAG).filter(([, [k]]) => k === r.key).map(([n]) => headOf(n)).filter(Boolean);
+  if (r.key === 'A8' || r.key === 'B5') flags.push(headOf('SMatrix.Scattering.unitarityBoundOn_of_isBoundaryAmplitude'));
+  panel.innerHTML = `<p class="kicker">${r.side === 'A' ? 'From the axioms' : 'From an analyticity domain'} · rung ${r.num || '1–9'}</p>
+    <h2>${r.title}</h2>
+    <p class="words">${WORDS[r.key] || ''}</p>
+    <div class="chips"><span class="chip ${r.st === 'done' ? 'ok' : 'muted'}">${WORD[r.st]}</span></div>
+    ${NOTE[r.key] ? `<p class="src">${NOTE[r.key]}</p>` : ''}
+    ${flags.length ? '<p class="src" style="margin-top:12px">Theorems on this rung:</p>' + flags.map(h => `<button class="thm-link" data-n="${h.name}">⚑ ${esc(h.title)}</button>`).join('') : ''}
+    <p class="lean-stats">${inRoot ? `In the lab's main build: <b>${inRoot}</b> files, <b>${fmt(files.filter(([, v]) => v.inRoot).reduce((t, [, v]) => t + v.theorems, 0))}</b> theorems.` : 'Nothing in the main build yet.'}${files.length > inRoot ? ` Being written, not yet reviewed: ${files.length - inRoot} more file${files.length - inRoot > 1 ? 's' : ''}.` : ''}</p>
+    ${files.length ? `<details><summary>Show the Lean files</summary><div class="files">` + files.map(([m, v]) =>
+      `<div><span style="color:${v.sorry ? 'var(--open)' : v.inRoot ? 'var(--done)' : 'var(--muted)'}">${v.inRoot && !v.sorry ? '●' : '○'}</span> ${esc(m.split('.').pop())} <span class="src">${fmt(v.lines)} lines · ${v.theorems} theorems${v.sorry ? ' · an open step' : ''}</span></div>`).join('') +
+      `<p class="src">● in the lab's main build · ○ being written, not yet reviewed · red: has an open step.</p></div></details>` : ''}
+    <p class="src" style="margin-top:16px">Words and status checked by the lab against the Lean statements, 28 November.</p>`;
+  panel.querySelectorAll('.thm-link').forEach(b => b.onclick = () => renderHeadline(panel, headOf(b.dataset.n)));
+}
+function intro() { select(null); panel.innerHTML = `<p class="kicker">How to read this</p><h2>Two climbs, one bridge</h2>
+<p class="words">On the left, the lab climbs from the axioms of quantum field theory up to the S-matrix. On the right, it starts from an assumption: that the amplitude is analytic in the strip, crossing-symmetric, and unitary on the real line. Then it works out what follows.</p>
+<p>The red bridge is where the two climbs meet in Lean today. The bound |S| ≤ 1, proved on the left from the axioms, gives the right-hand ladder the unitarity it had only assumed. The bridge rests on one stated hypothesis: that a function continuous on an open set of real rapidities agrees there, almost everywhere, with the S of the theory.</p>
+<p class="src">Click any rung for what it says and what is in Lean there. Flags are headline theorems.</p>
+<p class="stamp">${stampText()}</p>`; }
+intro();
+function back() { panel.insertAdjacentHTML('afterbegin', '<button class="back">← Back to the overview</button>'); panel.querySelector('.back').onclick = intro; }
+const _rh = renderHeadline; renderHeadline = (el, h) => { _rh(el, h); back(); };
+const _sr = showRung; showRung = (r, g) => { _sr(r, g); back(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') intro(); });
+const pk = location.hash.match(/rung=(\w+)/); if (pk && rungs[pk[1]]) showRung(rungs[pk[1]], rungs[pk[1]].g);
+if (/bridge/.test(location.hash)) renderHeadline(panel, headOf('SMatrix.Scattering.unitarityBoundOn_of_isBoundaryAmplitude'));
+</script>
+</body>
+</html>

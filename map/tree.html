@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a theorem rests on · The S-matrix Bootstrap</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<link rel="stylesheet" href="common.css">
+<script src="data.js"></script>
+<script src="common.js"></script>
+<style>
+  #bar { padding: 8px 20px; border-bottom: 1px solid var(--line); font: 13px system-ui, sans-serif; }
+  #stage { overflow: auto; max-height: calc(100vh - 190px); }
+  .n { cursor: pointer; }
+  .n .card { font: 13px/1.3 system-ui, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 7px; padding: 5px 9px; }
+  .n:hover .card, .n.sel .card { border-color: var(--ink); border-left-color: var(--c); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .n.root .card { font-size: 14.5px; font-weight: 600; border-width: 2px; border-left-width: 6px; }
+  .n.dup .card { opacity: .55; }
+  .card .ln { font: 10.5px Menlo, monospace; color: var(--muted); margin-top: 2px; }
+  .card .more { float: right; font: 600 11px system-ui, sans-serif; color: var(--c); margin-left: 8px; }
+  .e { fill: none; stroke: var(--muted); stroke-opacity: .4; stroke-width: 1.3; }
+  #panel .nodecard .words { font-size: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>What a theorem rests on</h1>
+  <div class="sub">Pick a theorem. Each card to its right is a statement it uses; click a card to open what that one uses, down to the axioms.</div>
+  <nav class="sketches"><a href="../">← smatrixbootstrap.com</a><a href="index.html">Two ladders</a><a href="constellation.html">Constellation</a><a class="on" href="tree.html">What a theorem rests on</a></nav>
+</header>
+<div id="bar"></div>
+<div class="legend" id="legend"></div>
+<main>
+  <div id="stage"><svg id="svg"></svg></div>
+  <aside id="panel"></aside>
+</main>
+<script>
+const G = D.declGraph, panel = document.getElementById('panel'), bar = document.getElementById('bar');
+const groups = [...new Set(Object.values(AREA_GROUP).map(g => g[0]))];
+document.getElementById('legend').innerHTML = 'The colour on the left of a card says which part of the climb the statement comes from: ' +
+  groups.map(g => `<span><i style="background:${Object.values(AREA_GROUP).find(x => x[0] === g)[1]}"></i>${g}</span>`).join('') +
+  '<span>+N: it uses N more statements, click to open</span><span>faded: already shown above</span>';
+bar.innerHTML = 'Start from: ' + D.headlines.map((h, i) => `<button class="pill" data-i="${i}">${esc(h.title)}</button>`).join('');
+bar.querySelectorAll('button').forEach(b => b.onclick = () => start(D.headlines[+b.dataset.i]));
+const isThm = k => k === 'theorem' || k === 'lemma';
+const areaOf = name => (G[name]?.m || '').split('.')[1];
+const rungOfDecl = name => { const m = G[name]?.m; return m && D.modules[m] ? rungOfFile(m, D.modules[m]) : null; };
+const rungLabel = k => !k ? '' : (k[0] === 'A' ? `from the axioms, rung ${k.slice(1)}: ` : 'from an analyticity domain: ') + RUNG_NAME[k];
+let root, shown, current, selG = null;
+const sup = s => s.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\^(\w)/g, '<sup>$1</sup>');
+
+function mk(name, parent) {
+  const g = G[name] || { m: '', k: 'other', d: [], t: null };
+  const dup = shown.has(name); shown.add(name);
+  return { name, g, parent, dup, kids: null, open: false };
+}
+function toggle(n) {
+  if (n.dup || !n.g.d.length) return;
+  if (!n.kids) n.kids = [...n.g.d].sort((a, b) => (isThm(G[b]?.k) - isThm(G[a]?.k)) || ((G[b]?.t ? 1 : 0) - (G[a]?.t ? 1 : 0)) || a.localeCompare(b)).map(x => mk(x, n));
+  n.open = !n.open; draw();
+}
+function start(h) {
+  bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', D.headlines[+b.dataset.i] === h));
+  current = h; shown = new Set(); root = mk(h.name, null); root.title = h.title; toggle(root);
+  showHeadline();
+}
+function showHeadline() { renderHeadline(panel, current); }
+
+const CW = 290;   // card width
+function draw() {
+  const hier = d3.hierarchy(root, n => n.open ? n.kids : null);
+  const dx = 64, dy = CW + 50;
+  d3.tree().nodeSize([dx, dy]).separation((a, b) => a.parent === b.parent ? 1 : 1.25)(hier);
+  let x0 = Infinity, x1 = -Infinity, y1 = 0;
+  hier.each(d => { x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); y1 = Math.max(y1, d.y); });
+  const stage = document.getElementById('stage');
+  const width = Math.max(y1 + CW + 60, stage.clientWidth - 4), height = Math.max(x1 - x0 + 90, 400);
+  const svg = d3.select('#svg').attr('width', width).attr('height', height);
+  svg.selectAll('*').remove();
+  const g = svg.append('g').attr('transform', `translate(20,${45 - x0})`);
+  g.selectAll('path').data(hier.links()).join('path').attr('class', 'e')
+    .attr('d', d => `M${d.source.y + CW},${d.source.x} C${d.source.y + CW + 35},${d.source.x} ${d.target.y - 35},${d.target.x} ${d.target.y},${d.target.x}`);
+  const n = g.selectAll('g.n').data(hier.descendants()).join('g')
+    .attr('class', d => 'n' + (d.depth === 0 ? ' root' : '') + (d.data.dup ? ' dup' : ''))
+    .attr('transform', d => `translate(${d.y},${d.x - 26})`)
+    .on('click', function (e, d) { toggle(d.data); info(d.data); });
+  n.append('foreignObject').attr('width', CW).attr('height', 56).html(d => {
+    const x = d.data, c = areaColor(areaOf(x.name)), last = x.name.split('.').pop();
+    const words = x.title || x.g.t || last;
+    const more = !x.open && !x.dup && x.g.d.length ? `<span class="more">+${x.g.d.length}</span>` : (x.dup ? '<span class="more">↺</span>' : '');
+    return `<div xmlns="http://www.w3.org/1999/xhtml" class="card" style="--c:${c}">${more}<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(words)}">${sup(esc(words))}</div><div class="ln">${esc(last)}${isThm(x.g.k) ? '' : ' · definition'}</div></div>`;
+  });
+  // keep the newest opened column in view
+  const deepest = d3.max(hier.descendants(), d => d.y);
+  const need = deepest + CW + 40 - stage.clientWidth;
+  stage.scrollTo({ left: Math.max(0, need), behavior: 'smooth' });
+}
+function info(n) {
+  if (n === root) { showHeadline(); return; }
+  const users = Object.values(G).filter(v => v.d.includes(n.name)).length, rk = rungOfDecl(n.name);
+  panel.innerHTML = `<button class="back">← Back to the theorem</button>
+    <div class="nodecard"><p class="kicker">A statement it uses</p>
+    <p class="words">${sup(esc(n.g.t || 'No description in the file.'))}</p>
+    <p class="src">${esc(rungLabel(rk))}</p>
+    <p style="font:12.5px Menlo,monospace;margin:10px 0 4px">${esc(n.name.replace(/^SMatrix\./, ''))}</p>
+    <p class="src">${isThm(n.g.k) ? 'theorem' : 'definition'} · file ${esc(n.g.m.replace(/\./g, '/'))}.lean</p>
+    <p class="src">It uses ${n.g.d.length} statements of the library; ${users} statements in this picture use it.${n.dup ? ' It already appears higher up in the tree.' : ''}</p>
+    <p class="src" style="margin-top:14px">Descriptions are the first line written above each statement in the Lean file; those that mention internal names are left out.</p></div>`;
+  panel.querySelector('.back').onclick = showHeadline;
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') showHeadline(); });
+start(D.headlines.find(h => h.ladder === 'bridge'));
+const pk = location.hash.match(/open=(\d+)/); if (pk) { for (const k of root.kids.slice(0, +pk[1])) toggle(k); }
+</script>
+</body>
+</html>

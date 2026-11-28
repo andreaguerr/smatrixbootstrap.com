@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constellation · The S-matrix Bootstrap</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<link rel="stylesheet" href="common.css">
+<script src="data.js"></script>
+<script src="common.js"></script>
+<style>
+  #bar { padding: 8px 20px; border-bottom: 1px solid var(--line); font: 13px system-ui, sans-serif; }
+  .node { cursor: pointer; transition: opacity .3s; }
+  .link { stroke: var(--muted); stroke-opacity: .16; }
+  .star { cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>The library as a constellation</h1>
+  <div class="sub">Every Lean file is a dot (size = length), joined to the files it imports. Pick a theorem to light up everything it rests on.</div>
+  <nav class="sketches"><a href="../">← smatrixbootstrap.com</a><a href="index.html">Two ladders</a><a class="on" href="constellation.html">Constellation</a><a href="tree.html">What a theorem rests on</a></nav>
+</header>
+<div id="bar"></div>
+<div class="legend" id="legend"></div>
+<main>
+  <div id="stage"><svg id="svg" style="width:100%;height:calc(100vh - 190px);display:block"></svg><div class="tip" id="tip"></div></div>
+  <aside id="panel"></aside>
+</main>
+<script>
+const svg = d3.select('#svg'), stage = document.getElementById('stage');
+const W = stage.clientWidth || 1000, H = (svg.node().clientHeight || 760);
+svg.attr('viewBox', [0, 0, W, H]);
+const groups = [...new Set(Object.values(AREA_GROUP).map(g => g[0]))];
+document.getElementById('legend').innerHTML = groups.map(g => `<span><i style="background:${Object.values(AREA_GROUP).find(x => x[0] === g)[1]};border-radius:50%"></i>${g}</span>`).join('') +
+  '<span>○ dashed: being written, not yet reviewed</span><span style="color:var(--open)">● red ring: an open step (sorry)</span>';
+const nodes = Object.entries(D.modules).map(([id, v]) => ({ id, ...v, r: 2.5 + Math.sqrt(v.lines) / 7 }));
+const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+const links = nodes.flatMap(n => n.imports.filter(i => byId[i]).map(i => ({ source: n.id, target: i })));
+// cluster centres by group, laid out on an ellipse
+const gi = Object.fromEntries(groups.map((g, i) => [g, i]));
+const centre = g => { const a = -Math.PI / 2 + 2 * Math.PI * gi[g] / groups.length; return [W / 2 + W * .3 * Math.cos(a), H / 2 + H * .32 * Math.sin(a)]; };
+const grp = n => AREA_GROUP[n.area][0];
+const sim = d3.forceSimulation(nodes)
+  .force('link', d3.forceLink(links).id(d => d.id).distance(28).strength(.08))
+  .force('charge', d3.forceManyBody().strength(-26))
+  .force('x', d3.forceX(d => centre(grp(d))[0]).strength(.12))
+  .force('y', d3.forceY(d => centre(grp(d))[1]).strength(.12))
+  .force('collide', d3.forceCollide(d => d.r + 1.5))
+  .stop();
+for (let i = 0; i < 400; i++) sim.tick();
+const g = svg.append('g');
+svg.call(d3.zoom().scaleExtent([.4, 6]).on('zoom', e => g.attr('transform', e.transform)));
+const link = g.append('g').selectAll('line').data(links).join('line').attr('class', 'link')
+  .attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+const node = g.append('g').selectAll('circle').data(nodes).join('circle').attr('class', 'node')
+  .attr('cx', d => d.x).attr('cy', d => d.y).attr('r', d => d.r)
+  .attr('fill', d => d.inRoot ? areaColor(d.area) : 'var(--bg)')
+  .attr('stroke', d => d.sorry ? 'var(--open)' : areaColor(d.area))
+  .attr('stroke-width', d => d.sorry ? 3 : 1.4)
+  .attr('stroke-dasharray', d => d.inRoot ? null : '2 2');
+// group labels
+g.append('g').selectAll('text').data(groups).join('text').attr('text-anchor', 'middle')
+  .attr('x', d => d3.mean(nodes.filter(n => grp(n) === d), n => n.x)).attr('y', d => d3.min(nodes.filter(n => grp(n) === d), n => n.y) - 10)
+  .attr('font-size', 13).attr('font-weight', 600).style('fill', 'var(--muted)').text(d => d);
+// headline stars
+const heads = D.headlines.map(h => ({ h, n: byId[h.module] }));
+const star = g.append('g').selectAll('path').data(heads).join('path').attr('class', 'star')
+  .attr('d', d3.symbol(d3.symbolStar, 260)).attr('transform', d => `translate(${d.n.x},${d.n.y})`)
+  .attr('fill', d => d.h.ladder === 'bridge' ? 'var(--bridge)' : '#f2c14e').attr('stroke', 'var(--ink)').attr('stroke-width', .8)
+  .on('click', (e, d) => select(d.h));
+const tip = document.getElementById('tip');
+node.on('mousemove', (e, d) => {
+  tip.style.display = 'block'; const r = stage.getBoundingClientRect();
+  tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px';
+  tip.innerHTML = `<b>${esc(d.title || short(d.id))}</b><br><span class="src">${esc(short(d.id))}</span><br>${fmt(d.lines)} lines · ${d.theorems} theorems<br>${d.sorry ? '<span style="color:var(--open)">contains an open step</span>' : d.inRoot ? "in the lab's main build" : 'being written, not yet reviewed'}`;
+}).on('mouseleave', () => tip.style.display = 'none');
+star.append('title').text(d => d.h.title);
+
+const panel = document.getElementById('panel');
+const bar = document.getElementById('bar');
+bar.innerHTML = 'Light up what a theorem rests on: ' + D.headlines.map((h, i) => `<button class="pill" data-i="${i}">${esc(h.title)}</button>`).join('') + '<button class="pill" data-i="-1">clear</button>';
+bar.querySelectorAll('button').forEach(b => b.onclick = () => select(+b.dataset.i < 0 ? null : D.headlines[+b.dataset.i]));
+function select(h) {
+  bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', h && D.headlines[+b.dataset.i] === h));
+  if (!h) { node.style('opacity', 1); link.style('stroke-opacity', null); intro(); return; }
+  const cm = new Set(Object.keys(h.coneModules)); cm.add(h.module);
+  node.transition().duration(400).style('opacity', d => cm.has(d.id) ? 1 : .08);
+  link.transition().duration(400).style('stroke-opacity', d => cm.has(d.source.id) && cm.has(d.target.id) ? .5 : .03);
+  renderHeadline(panel, h);
+  panel.insertAdjacentHTML('afterbegin', '<button class="back">← Back to the whole library</button>');
+  panel.querySelector('.back').onclick = () => select(null);
+  panel.insertAdjacentHTML('beforeend', `<p class="src">Lit: ${cm.size} of ${nodes.length} files.</p>`);
+}
+function intro() {
+  panel.innerHTML = `<h2>How to read this</h2>
+  <p>Each dot is one Lean file of the library. Clusters are the parts of the climb: the axioms, the models, the Wightman functions, analyticity, one-particle states, scattering, and on the far side the second line, which starts from stated hypotheses instead of the axioms.</p>
+  <p>Stars are headline theorems. Pick one above and only the files it actually uses stay lit: the |S| ≤ 1 theorem draws on files all along the axioms side; the coupling bound uses a handful of files.</p>
+  <p>Drag to pan, scroll to zoom, hover for a file. To go back: the button at the top of this panel, the key Esc, or a click on empty space.</p>
+  <p class="stamp">${stampText()}</p>`;
+}
+intro();
+document.addEventListener('keydown', e => { if (e.key === 'Escape') select(null); });
+svg.on('click', e => { if (e.target === svg.node()) select(null); });
+const pk = location.hash.match(/pick=(\d+)/); if (pk) select(D.headlines[+pk[1]]);
+</script>
+</body>
+</html>
