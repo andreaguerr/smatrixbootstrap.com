@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The S-matrix Bootstrap</title>
+
+<!--
+  HOW THIS FILE WORKS
+
+  This one file is the whole page. A browser shows whatever is written between
+  <body> and </body> further down. To see it: double-click this file.
+  To change it: edit the text, save, and reload the page in the browser.
+
+  The pieces you will use most (copy a line and change its words):
+
+    <h1>The big title</h1>
+    <h2>A section title</h2>
+    <p>A paragraph of text.</p>
+    <a href="https://arxiv.org">a link</a>            (goes inside a paragraph)
+    <img src="figure.png" alt="what the figure shows">  (figure.png sits in this folder)
+
+  A second page is a second file in this folder, for example talks.html,
+  and you link to it with  <a href="talks.html">Talks</a>.
+
+  The part between <style> and </style> only sets colours, fonts and spacing.
+  You never need to touch it.
+-->
+
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --ink: #1d2126;
+    --muted: #626b76;
+    --line: #dcd8cf;
+    --accent: #1f5f9e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181c;
+      --ink: #f2efe8;
+      --muted: #9da3ab;
+      --line: #343b44;
+      --accent: #7cc0ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.25rem 4rem;
+  }
+  h1 {
+    font-size: 2.5rem;
+    line-height: 1.15;
+    margin: 0 0 0.4em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin: 2.4em 0 0.4em;
+    padding-top: 1.1em;
+    border-top: 1px solid var(--line);
+  }
+  p { margin: 0 0 1em; }
+  .lead { font-size: 1.2rem; color: var(--muted); }
+  a { color: var(--accent); }
+  img { max-width: 100%; height: auto; }
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+
+<body>
+<main>
+
+  <h1>The S-matrix Bootstrap</h1>
+  <p class="lead">This page is under construction.</p>
+
+  <!--
+    To add a section, copy these lines to just above this comment's first line
+    and change the words:
+
+    <h2>A section title</h2>
+    <p>
+      A paragraph. A link looks like this:
+      <a href="https://arxiv.org">arXiv</a>.
+    </p>
+  -->
+
+  <footer>smatrixbootstrap.com</footer>
+
+</main>
+</body>
+</html>
