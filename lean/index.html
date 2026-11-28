@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The S-matrix bootstrap in Lean · The S-matrix Bootstrap</title>
+<meta name="description" content="Do the assumptions of the S-matrix bootstrap follow from the axioms of quantum field theory? A map of what is proved and checked in the Lean proof assistant.">
+
+<!--
+  HOW THIS FILE WORKS
+
+  This one file is the front page of smatrixbootstrap.com. The words are between
+  <body> and </body>. To change a sentence: edit it, save, reload the page.
+  The map itself lives in the folder map/ and is made by a script; do not edit it by hand.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="../map/common.css">
+<script>window.SITE = { home: '../', lean: './', mapBase: '../map/', first: 'index.html', guide: '#guide' };</script>
+<script src="../map/stats.js"></script>
+<script src="../map/common.js"></script>
+<link rel="stylesheet" href="../map/site.css">
+</head>
+<body id="top">
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Project 1 · Checked by a machine</p>
+      <h1 class="big">The S-matrix bootstrap in Lean</h1>
+      <p class="lead">Do the assumptions of the bootstrap follow from the axioms of quantum field theory?</p>
+      <p class="body">
+        Starting from the Wightman axioms in 1+1 dimensions, and in parallel from an
+        assumed analyticity domain, each step is proved and checked by the Lean proof
+        assistant. The map shows what is proved so far, statement by statement.
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="../map/">Open the map →</a>
+        <a class="btn ghost2" href="#guide">First visit? Guide</a>
+      </div>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 520 400" role="img" aria-label="Two ladders joined by a bridge: on the left the climb from the axioms, on the right the climb from an assumed analyticity domain">
+        <defs>
+          <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".10"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g style="color: var(--accent)"><path d="M10 380 L150 40 L270 230 L310 200 L410 90 L510 380 Z" fill="url(#mtn)"/></g>
+        <g stroke="var(--muted)" stroke-opacity=".55" stroke-width="3" stroke-linecap="round">
+          <line x1="90" y1="360" x2="90" y2="40"/><line x1="210" y1="360" x2="210" y2="40"/>
+          <line x1="320" y1="360" x2="320" y2="130"/><line x1="440" y1="360" x2="440" y2="130"/>
+        </g>
+        <g id="rungsA"></g><g id="rungsB"></g>
+        <path d="M210 166 Q265 300 320 250" fill="none" stroke="var(--bridge)" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M210 148 Q265 282 320 232" fill="none" stroke="var(--bridge)" stroke-width="1.4"/>
+        <g stroke="var(--bridge)" stroke-width="1.1" id="hangers"></g>
+        <text x="265" y="318" text-anchor="middle" font-size="14" font-weight="700" style="fill: var(--bridge)">the bridge</text>
+        <text x="150" y="388" text-anchor="middle" font-size="14" font-weight="700">from the axioms</text>
+        <text x="380" y="388" text-anchor="middle" font-size="14" font-weight="700">from an analyticity domain</text>
+      </svg>
+      <figcaption>Two climbs, and the bridge where they meet. Green: done; amber: in progress; grey: not started.</figcaption>
+    </figure>
+  </section>
+
+  <section class="about">
+    <h2>About this project</h2>
+    <p>Every proof is written in the Lean proof assistant, which checks each step. Because a statement that compiles can still say less than intended, each Lean statement is also compared by an independent reader with its written mathematical statement. Each result on the map says which of these checks it has passed, and work in progress is marked as such.</p>
+    <p>By <a href="https://andreaguerr.github.io/">Andrea Guerrieri</a>, with the help of AI.</p>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <h2 class="sec">Three ways to look at it</h2>
+  <section class="cards">
+    <a class="card" href="../map/">
+      <svg viewBox="0 0 300 120" aria-hidden="true">
+        <g stroke="var(--muted)" stroke-opacity=".6" stroke-width="2.5"><line x1="70" y1="112" x2="70" y2="8"/><line x1="130" y1="112" x2="130" y2="8"/><line x1="170" y1="112" x2="170" y2="40"/><line x1="230" y1="112" x2="230" y2="40"/></g>
+        <g fill="var(--done)"><rect x="74" y="96" width="52" height="9" rx="2"/><rect x="74" y="82" width="52" height="9" rx="2"/><rect x="74" y="68" width="52" height="9" rx="2"/><rect x="74" y="54" width="52" height="9" rx="2"/><rect x="174" y="96" width="52" height="9" rx="2"/><rect x="174" y="82" width="52" height="9" rx="2"/><rect x="174" y="68" width="52" height="9" rx="2"/></g>
+        <g fill="var(--part)"><rect x="74" y="40" width="52" height="9" rx="2"/><rect x="174" y="54" width="52" height="9" rx="2"/></g>
+        <g fill="var(--todo)"><rect x="74" y="26" width="52" height="9" rx="2"/><rect x="74" y="12" width="52" height="9" rx="2"/></g>
+        <path d="M130 45 Q150 80 170 72" fill="none" stroke="var(--bridge)" stroke-width="3"/>
+      </svg>
+      <h3>Two ladders</h3>
+      <p>The project as two climbs. Click a rung for what it says in words, and see where the bridge joins them.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="../map/constellation.html">
+      <svg viewBox="0 0 300 120" aria-hidden="true" id="mini-constellation"></svg>
+      <h3>Constellation</h3>
+      <p>Every Lean file as a dot. Pick a theorem and only the files it uses stay lit.</p>
+      <span class="go">Open →</span>
+    </a>
+    <a class="card" href="../map/tree.html">
+      <svg viewBox="0 0 300 120" aria-hidden="true">
+        <g fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-width="1.5">
+          <path d="M80 60 C110 60 110 22 140 22"/><path d="M80 60 C110 60 110 60 140 60"/><path d="M80 60 C110 60 110 98 140 98"/>
+          <path d="M220 60 C240 60 240 40 258 40"/><path d="M220 60 C240 60 240 80 258 80"/>
+        </g>
+        <g fill="var(--bg)" stroke="var(--line)" stroke-width="1.5">
+          <rect x="10" y="48" width="70" height="24" rx="5"/><rect x="140" y="10" width="80" height="24" rx="5"/><rect x="140" y="48" width="80" height="24" rx="5"/><rect x="140" y="86" width="80" height="24" rx="5"/><rect x="258" y="30" width="36" height="20" rx="4"/><rect x="258" y="70" width="36" height="20" rx="4"/>
+        </g>
+        <g><rect x="10" y="48" width="4" height="24" fill="var(--bridge)"/><rect x="140" y="10" width="4" height="24" fill="var(--a6)"/><rect x="140" y="48" width="4" height="24" fill="var(--a1)"/><rect x="140" y="86" width="4" height="24" fill="var(--hyp)"/><rect x="258" y="30" width="3" height="20" fill="var(--a5)"/><rect x="258" y="70" width="3" height="20" fill="var(--a3)"/></g>
+      </svg>
+      <h3>What a theorem rests on</h3>
+      <p>Start from one theorem and open, card by card, the statements it uses, down to the axioms.</p>
+      <span class="go">Open →</span>
+    </a>
+  </section>
+
+  <section class="guide" id="guide">
+    <h2 class="sec">First visit? How to read the map</h2>
+    <ol class="steps">
+      <li><b>Start with the two ladders.</b> The left ladder climbs from the axioms of quantum field theory up to the S-matrix. The right one starts from an assumption, that the amplitude is analytic in the strip, crossing-symmetric and unitary on the real line, and works out what follows.</li>
+      <li><b>Click any rung.</b> The panel on the right says, in ordinary words, what that step proves, and how much of it is in Lean.</li>
+      <li><b>Find the bridge.</b> It is where the two climbs meet: the bound |S| ≤ 1, proved from the axioms, gives the right-hand ladder the unitarity it had only assumed.</li>
+      <li><b>Follow a theorem down.</b> In the constellation, pick a theorem to see which files it uses; in "What a theorem rests on", open it statement by statement.</li>
+    </ol>
+    <p class="done-def">What the colours mean:<i style="background:var(--done)"></i>done: written in Lean with no gap, independently reviewed against its written statement, and in the main build.<i style="background:var(--part)"></i>in progress: part of the step is done.<i style="background:var(--todo)"></i>not started. Results proved only on paper are marked "Proved on paper; not in Lean".</p>
+  </section>
+
+  <footer class="foot">
+    <span>The S-matrix Bootstrap · <a href="https://andreaguerr.github.io/">Andrea Guerrieri ↗</a></span>
+    <span id="snap"></span>
+  </footer>
+</div>
+<script>
+  const S = window.MAP_STATS || { meta: {}, ladders: { A: { rungs: [] }, B: { rungs: [] } } };
+  const f = n => (n || 0).toLocaleString('en-GB');
+  const rungsAll = [...S.ladders.A.rungs, ...S.ladders.B.rungs];
+  document.getElementById('stats').innerHTML = [
+    [f(S.meta.inRootFiles), 'Lean files in the main build'],
+    [f(S.meta.theorems), 'theorems and lemmas'],
+    [rungsAll.filter(r => r[2] === 'done').length + ' of ' + rungsAll.length, 'rungs done (rungs 1–9 on the right count as one)'],
+    [S.meta.axiomDecls ? S.meta.axiomDecls : 'None', 'extra axioms added to Lean'],
+  ].map(([n, l]) => `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  document.getElementById('snap').textContent = S.meta.generated ? 'Snapshot of ' + new Date(S.meta.generated.replace(' ', 'T')).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  // the hero ladders, coloured from the real rung status
+  const NS = 'http://www.w3.org/2000/svg', col = { done: 'var(--done)', part: 'var(--part)', todo: 'var(--todo)' };
+  const put = (g, x, y, st) => { const r = document.createElementNS(NS, 'rect'); Object.entries({ x, y, width: 112, height: 16, rx: 3, fill: col[st] }).forEach(([k, v]) => r.setAttribute(k, v)); document.getElementById(g).appendChild(r); };
+  S.ladders.A.rungs.slice(0, 12).forEach((r, i) => put('rungsA', 94, 340 - i * 26, r[2]));
+  S.ladders.B.rungs.forEach((r, i) => put('rungsB', 324, i === 0 ? 236 : 236 - i * 26, r[2]));
+  { const b = document.getElementById('rungsB').firstChild; if (b) { b.setAttribute('y', 236); b.setAttribute('height', 120); } }
+  for (let i = 1; i < 9; i++) { const t = i / 9, x = (1 - t) * (1 - t) * 210 + 2 * t * (1 - t) * 265 + t * t * 320, y = (1 - t) * (1 - t) * 166 + 2 * t * (1 - t) * 300 + t * t * 250;
+    const l = document.createElementNS(NS, 'line'); Object.entries({ x1: x, y1: y, x2: x, y2: y - 18 }).forEach(([k, v]) => l.setAttribute(k, v)); document.getElementById('hangers').appendChild(l); }
+  // a small constellation for the card
+  { const g = document.getElementById('mini-constellation'); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const cols = ['var(--a1)', 'var(--a2)', 'var(--a3)', 'var(--a4)', 'var(--a5)', 'var(--a6)', 'var(--hyp)'];
+    cols.forEach((c, k) => { const cx = 30 + k * 40, cy = 60 + 30 * Math.sin(k * 1.7); for (let j = 0; j < 9; j++) { const e = document.createElementNS(NS, 'circle'); Object.entries({ cx: cx + (rnd() - .5) * 34, cy: cy + (rnd() - .5) * 40, r: 1.5 + rnd() * 3.5, fill: c }).forEach(([a, v]) => e.setAttribute(a, v)); g.appendChild(e); } }); }
+</script>
+</body>
+</html>

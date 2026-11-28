@@ -8,11 +8,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="common.css">
 <script src="data.js"></script>
 <script src="common.js"></script>
 <style>
-  #bar { padding: 8px 20px; border-bottom: 1px solid var(--line); font: 13px system-ui, sans-serif; }
+  #bar { padding: 8px 20px; border-bottom: 1px solid var(--line); font: 13px var(--sans); }
   .node { cursor: pointer; transition: opacity .3s; }
   .link { stroke: var(--muted); stroke-opacity: .16; }
   .star { cursor: pointer; }
@@ -76,7 +77,7 @@ const tip = document.getElementById('tip');
 node.on('mousemove', (e, d) => {
   tip.style.display = 'block'; const r = stage.getBoundingClientRect();
   tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px';
-  tip.innerHTML = `<b>${esc(d.title || short(d.id))}</b><br><span class="src">${esc(short(d.id))}</span><br>${fmt(d.lines)} lines · ${d.theorems} theorems<br>${d.sorry ? '<span style="color:var(--open)">contains an open step</span>' : d.inRoot ? "in the lab's main build" : 'being written, not yet reviewed'}`;
+  tip.innerHTML = `<b>${esc(d.title || 'A file of the library')}</b><br>${fmt(d.lines)} lines · ${d.theorems} theorems<br>${d.sorry ? '<span style="color:var(--open)">contains an open step</span>' : d.inRoot ? "in the lab's main build" : 'being written, not yet reviewed'}`;
 }).on('mouseleave', () => tip.style.display = 'none');
 star.append('title').text(d => d.h.title);
 

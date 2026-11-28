@@ -1,4 +1,4 @@
-// Shared helpers for the three views of the map.
+// Shared helpers for the three views of the map, and the shared top bar.
 const D = window.MAP_DATA;
 const AREA_GROUP = {
   Axioms: ['Axioms', 'var(--a1)'], FreeField: ['Models', 'var(--a2)'], WickField: ['Models', 'var(--a2)'],
@@ -34,7 +34,6 @@ function chipsFor(h) {
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
 function renderHeadline(el, h) {
-  const areas = Object.entries(h.coneAreas).sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a} ${n}`).join(', ');
   el.innerHTML = `
     <p class="kicker">Theorem</p>
     <h2>${esc(h.title)}</h2>
@@ -42,25 +41,37 @@ function renderHeadline(el, h) {
     <div class="eq">\\[${h.tex}\\]</div>
     ${h.reading ? '<p class="src">How each hypothesis reads:</p><table class="guide">' + h.reading.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('') + '</table>' : ''}
     ${chipsFor(h)}
-    <div class="src ${h.source.startsWith('DRAFT') ? 'draft' : ''}">Words: ${esc(h.source)}</div>
+    <div class="src">Words: ${esc(h.source)}</div>
     <details><summary>Show the Lean statement</summary>
       <pre>${esc(h.lean)}</pre>
-      <div class="src">${esc(short(h.name))} · file ${esc(h.module.replace(/\./g, '/'))}.lean</div>
-      <p class="src">Cites, directly or through other statements, at least ${fmt(h.cone)} declarations of the library (${areas}), counted from Lean's own reference index. A lower bound: what automation such as simp pulls in is not recorded there.</p>
+      <p class="src">It rests on at least ${fmt(h.cone)} other statements of the library.</p>
     </details>`;
   if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }] });
 }
 
-// light / dark switch (button in the header; #dark in the address also works)
+// ---- shared top bar: logo, the three views, guide, light/dark ----
+const LOGO = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  <path d="M3 9l8.5 4.6M3 23l8.5-4.6M29 6l-8.6 7.3M29 26l-8.6-7.3M16 3.5v6.3"/>
+  <circle cx="16" cy="16" r="5.2" fill="currentColor" fill-opacity=".18"/></svg>`;
 (function () {
   if (/dark/.test(location.hash)) document.documentElement.dataset.theme = 'dark';
   document.addEventListener('DOMContentLoaded', () => {
-    const nav = document.querySelector('nav.sketches'); if (!nav) return;
+    const inMap = /\/map\//.test(location.pathname), cfg = window.SITE || {};
+    const home = cfg.home ?? (inMap ? '../' : 'home.html'), lean = cfg.lean ?? (inMap ? '../lean/' : 'lean.html');
+    const mb = cfg.mapBase ?? '', first = mb + (cfg.first ?? (inMap ? 'index.html' : 'ladders.html'));
+    const tabs = cfg.tabs ?? [[lean, 'The project'], [first, 'Two ladders'], [mb + 'constellation.html', 'Constellation'], [mb + 'tree.html', 'What a theorem rests on']];
+    const norm = u => { const x = new URL(u, location.href); return x.origin === location.origin && !u.startsWith('#') ? x.pathname.replace(/index\.html$/, '') : null; };
+    const bar = document.createElement('div'); bar.className = 'topbar';
+    bar.innerHTML = `<a class="brand" href="${home}">${LOGO}<span>The S-matrix Bootstrap</span></a>` +
+      `<nav class="tabs">${tabs.map(([h, l]) => `<a href="${h}"${norm(h) !== null && norm(h) === norm(location.href) ? ' class="on"' : ''}>${l}</a>`).join('')}</nav>` +
+      `<span class="spacer"></span>` + (cfg.noGuide ? '' : `<a class="ghost" href="${cfg.guide ?? lean + '#guide'}">First visit? <b>Guide →</b></a>`);
     const b = document.createElement('button'); b.className = 'theme';
     const cur = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    const label = () => b.textContent = cur() === 'dark' ? '☀ light' : '☾ dark';
+    const label = () => b.textContent = cur() === 'dark' ? '☀ Light' : '☾ Dark';
     b.onclick = () => { document.documentElement.dataset.theme = cur() === 'dark' ? 'light' : 'dark'; label(); };
-    label(); nav.appendChild(b);
+    label(); bar.appendChild(b);
+    const anchor = document.querySelector('.draftbar');
+    if (anchor) anchor.after(bar); else document.body.prepend(bar);
   });
 })();
 

@@ -8,19 +8,20 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="common.css">
 <script src="data.js"></script>
 <script src="common.js"></script>
 <style>
-  #bar { padding: 8px 20px; border-bottom: 1px solid var(--line); font: 13px system-ui, sans-serif; }
+  #bar { padding: 8px 20px; border-bottom: 1px solid var(--line); font: 13px var(--sans); }
   #stage { overflow: auto; max-height: calc(100vh - 190px); }
   .n { cursor: pointer; }
-  .n .card { font: 13px/1.3 system-ui, sans-serif; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 7px; padding: 5px 9px; }
+  .n .card { font: 13px/1.3 var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 7px; padding: 5px 9px; }
   .n:hover .card, .n.sel .card { border-color: var(--ink); border-left-color: var(--c); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
   .n.root .card { font-size: 14.5px; font-weight: 600; border-width: 2px; border-left-width: 6px; }
   .n.dup .card { opacity: .55; }
-  .card .ln { font: 10.5px Menlo, monospace; color: var(--muted); margin-top: 2px; }
-  .card .more { float: right; font: 600 11px system-ui, sans-serif; color: var(--c); margin-left: 8px; }
+  .card .ln { font: 10.5px var(--sans); color: var(--muted); margin-top: 2px; }
+  .card .more { float: right; font: 600 11px var(--sans); color: var(--c); margin-left: 8px; }
   .e { fill: none; stroke: var(--muted); stroke-opacity: .4; stroke-width: 1.3; }
   #panel .nodecard .words { font-size: 16px; }
 </style>
@@ -91,7 +92,7 @@ function draw() {
     const x = d.data, c = areaColor(areaOf(x.name)), last = x.name.split('.').pop();
     const words = x.title || x.g.t || last;
     const more = !x.open && !x.dup && x.g.d.length ? `<span class="more">+${x.g.d.length}</span>` : (x.dup ? '<span class="more">↺</span>' : '');
-    return `<div xmlns="http://www.w3.org/1999/xhtml" class="card" style="--c:${c}">${more}<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(words)}">${sup(esc(words))}</div><div class="ln">${esc(last)}${isThm(x.g.k) ? '' : ' · definition'}</div></div>`;
+    return `<div xmlns="http://www.w3.org/1999/xhtml" class="card" style="--c:${c}">${more}<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(words)}">${sup(esc(words))}</div><div class="ln">${isThm(x.g.k) ? 'theorem' : 'definition'}</div></div>`;
   });
   // keep the newest opened column in view
   const deepest = d3.max(hier.descendants(), d => d.y);
@@ -105,10 +106,9 @@ function info(n) {
     <div class="nodecard"><p class="kicker">A statement it uses</p>
     <p class="words">${sup(esc(n.g.t || 'No description in the file.'))}</p>
     <p class="src">${esc(rungLabel(rk))}</p>
-    <p style="font:12.5px Menlo,monospace;margin:10px 0 4px">${esc(n.name.replace(/^SMatrix\./, ''))}</p>
-    <p class="src">${isThm(n.g.k) ? 'theorem' : 'definition'} · file ${esc(n.g.m.replace(/\./g, '/'))}.lean</p>
-    <p class="src">It uses ${n.g.d.length} statements of the library; ${users} statements in this picture use it.${n.dup ? ' It already appears higher up in the tree.' : ''}</p>
-    <p class="src" style="margin-top:14px">Descriptions are the first line written above each statement in the Lean file; those that mention internal names are left out.</p></div>`;
+    <p class="src">A ${isThm(n.g.k) ? 'theorem' : 'definition'}. It uses ${n.g.d.length} other statements; ${users} statements in this picture use it.${n.dup ? ' It already appears higher up in the tree.' : ''}</p>
+    <details><summary>Show the Lean name</summary><p style="font:12.5px var(--mono);margin:8px 0">${esc(n.name.replace(/^SMatrix\./, ''))}</p></details>
+    <p class="src" style="margin-top:14px">The words are the line written above each statement in the Lean file.</p></div>`;
   panel.querySelector('.back').onclick = showHeadline;
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') showHeadline(); });

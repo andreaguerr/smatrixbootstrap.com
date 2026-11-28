@@ -4,150 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The S-matrix Bootstrap</title>
+<meta name="description" content="Projects on the S-matrix bootstrap: what unitarity, analyticity and crossing tell us about scattering.">
 
 <!--
   HOW THIS FILE WORKS
 
-  This one file is the whole page. A browser shows whatever is written between
-  <body> and </body> further down. To see it: double-click this file.
-  To change it: edit the text, save, and reload the page in the browser.
-
-  The pieces you will use most (copy a line and change its words):
-
-    <h1>The big title</h1>
-    <h2>A section title</h2>
-    <p>A paragraph of text.</p>
-    <a href="https://arxiv.org">a link</a>            (goes inside a paragraph)
-    <img src="figure.png" alt="what the figure shows">  (figure.png sits in this folder)
-
-  A second page is a second file in this folder, for example talks.html,
-  and you link to it with  <a href="talks.html">Talks</a>.
-
-  The part between <style> and </style> only sets colours, fonts and spacing.
-  You never need to touch it.
+  This one file is the front page of smatrixbootstrap.com. The words are between
+  <body> and </body>. To change a sentence: edit it, save, reload the page.
+  To add a project: copy one <a class="project"> ... </a> block in the Projects
+  section and change its words and link.
 -->
 
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="map/common.css">
+<link rel="stylesheet" href="map/site.css">
+<script>window.SITE = { home: '#top', noGuide: true, tabs: [['#projects', 'Projects'], ['lean/', 'The S-matrix bootstrap in Lean'], ['https://andreaguerr.github.io/', 'Andrea Guerrieri ↗']] };</script>
+<script src="map/stats.js"></script>
+<script src="map/common.js"></script>
 <style>
-  :root {
-    --bg: #ffffff;
-    --ink: #1d2126;
-    --muted: #626b76;
-    --line: #dcd8cf;
-    --accent: #163c40;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #15181c;
-      --ink: #f2efe8;
-      --muted: #9da3ab;
-      --line: #343b44;
-      --accent: #9fd0c6;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    font-size: 19px;
-    line-height: 1.6;
-  }
-  main {
-    max-width: 44rem;
-    margin: 0 auto;
-    padding: 4.5rem 1.25rem 4rem;
-  }
-  h1 {
-    font-size: 2.5rem;
-    line-height: 1.15;
-    margin: 0 0 0.4em;
-    text-wrap: balance;
-  }
-  h2 {
-    font-size: 1.25rem;
-    margin: 2.4em 0 0.4em;
-    padding-top: 1.1em;
-    border-top: 1px solid var(--line);
-  }
-  p { margin: 0 0 1em; }
-  .lead { font-size: 1.2rem; color: var(--muted); }
-  a { color: var(--accent); }
-  img { max-width: 100%; height: auto; }
-  .eyebrow { font: 600 0.72rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #986344; margin: 0 0 1rem; }
-  .question { font-size: 1.45rem; line-height: 1.4; margin: 0 0 1.2em; }
-  figure { margin: 2.2rem 0 2.4rem; }
-  figure svg { display: block; width: 100%; max-width: 30rem; margin: 0 auto; }
-  figcaption { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: .6rem; }
-  .soon { border-left: 3px solid #c98a1b; padding: .2rem 0 .2rem 1rem; color: var(--muted); }
-  footer {
-    margin-top: 3.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
+  .project { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; border: 1px solid var(--line); border-radius: 16px; padding: 28px 30px; text-decoration: none; color: var(--ink); margin: 0 0 18px; transition: border-color .15s, transform .15s; }
+  .project:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .project .eyebrow { margin-bottom: 8px; }
+  .project h3 { font-size: 26px; font-weight: 800; letter-spacing: -.025em; margin: 0 0 10px; }
+  .project p { color: var(--muted); font-size: 15.5px; line-height: 1.65; margin: 0 0 12px; }
+  .project .facts { display: flex; gap: 22px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .project .facts div { font-size: 13px; color: var(--muted); }
+  .project .facts b { display: block; font-size: 22px; color: var(--ink); letter-spacing: -.02em; }
+  .project .go { color: var(--accent); font-weight: 700; }
+  .project svg { width: 100%; height: auto; }
+  .next { border: 1.5px dashed var(--line); border-radius: 16px; padding: 22px 30px; color: var(--muted); font-size: 15px; margin: 0 0 40px; }
+  @media (max-width: 900px) { .project { grid-template-columns: 1fr; } }
 </style>
 </head>
+<body id="top">
+<div class="wrap">
 
-<body>
-<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Projects on the S-matrix bootstrap</p>
+      <h1 class="big">The S-matrix Bootstrap</h1>
+      <p class="lead">What can unitarity, analyticity and crossing tell us about scattering?</p>
+      <p class="body">
+        A home for projects on the S-matrix bootstrap by
+        <a href="https://andreaguerr.github.io/">Andrea Guerrieri</a>. The first one asks whether
+        the assumptions of the bootstrap follow from the axioms of quantum field theory, and
+        checks every step with a proof assistant.
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See the projects ↓</a>
+        <a class="btn ghost2" href="https://andreaguerr.github.io/">Andrea Guerrieri ↗</a>
+      </div>
+    </div>
+    <figure class="fig">
+      <svg id="collide" viewBox="0 0 520 380" role="img" aria-label="Two particles fly in, meet in the region where they interact, and fly out; sometimes more particles come out than went in">
+        <defs>
+          <radialGradient id="blob" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="var(--accent)" stop-opacity=".55"/>
+            <stop offset=".55" stop-color="var(--accent)" stop-opacity=".18"/>
+            <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        </defs>
+        <rect x="10" y="10" width="500" height="360" rx="18" fill="var(--panel)" stroke="var(--line)"/>
+        <g id="tracks"></g>
+        <circle id="halo" cx="260" cy="190" r="70" fill="url(#blob)"/>
+        <circle cx="260" cy="190" r="30" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.5"/>
+        <text x="260" y="199" text-anchor="middle" style="font: italic 600 26px Georgia, 'Times New Roman', serif; fill: var(--accent)">S</text>
+        <g id="dots"></g>
+        <text id="note" x="260" y="352" text-anchor="middle" font-size="13" font-weight="600" style="fill: var(--muted)"></text>
+      </svg>
+      <figcaption>Two particles collide. The S-matrix gives the amplitude of every outcome: elastic scattering, or the production of new particles.</figcaption>
+    </figure>
+  </section>
 
-  <p class="eyebrow">A project checked by a machine</p>
-  <h1>The S-matrix Bootstrap</h1>
-  <p class="question">Do the assumptions of the bootstrap follow from the axioms of quantum field theory?</p>
+  <h2 class="sec" id="projects">Projects</h2>
 
-  <p>
-    Starting from the Wightman axioms in 1+1 dimensions, and in parallel from
-    an assumed analyticity domain, each step is proved and checked by the
-    Lean proof assistant.
-  </p>
-
-  <figure>
-    <svg viewBox="0 0 420 300" role="img" aria-label="Two ladders side by side, joined by a bridge: on the left the climb from the axioms, on the right the climb from an assumed analyticity domain">
-      <g stroke="#9aa7a3" stroke-width="3" stroke-linecap="round">
-        <line x1="60" y1="262" x2="60" y2="22"/><line x1="160" y1="262" x2="160" y2="22"/>
-        <line x1="260" y1="262" x2="260" y2="92"/><line x1="360" y1="262" x2="360" y2="92"/>
-      </g>
-      <g fill="#2f7d5b">
-        <rect x="65" y="238" width="90" height="15" rx="3"/><rect x="65" y="212" width="90" height="15" rx="3"/>
-        <rect x="65" y="186" width="90" height="15" rx="3"/><rect x="65" y="160" width="90" height="15" rx="3"/>
-        <rect x="65" y="134" width="90" height="15" rx="3"/><rect x="65" y="108" width="90" height="15" rx="3"/>
-        <rect x="65" y="82" width="90" height="15" rx="3"/>
-        <rect x="265" y="238" width="90" height="15" rx="3"/><rect x="265" y="212" width="90" height="15" rx="3"/>
-        <rect x="265" y="186" width="90" height="15" rx="3"/><rect x="265" y="160" width="90" height="15" rx="3"/>
-        <rect x="265" y="134" width="90" height="15" rx="3"/>
-      </g>
-      <rect x="65" y="56" width="90" height="15" rx="3" fill="#c98a1b"/>
-      <rect x="65" y="30" width="90" height="15" rx="3" fill="#c9cfc9"/>
-      <rect x="265" y="108" width="90" height="15" rx="3" fill="#c98a1b"/>
-      <path d="M160 64 Q210 170 260 142" fill="none" stroke="#b8475a" stroke-width="4"/>
-      <path d="M160 48 Q210 154 260 126" fill="none" stroke="#b8475a" stroke-width="1.3"/>
-      <text x="210" y="196" text-anchor="middle" font-size="13" fill="#b8475a" font-style="italic" font-family="Georgia, serif">the bridge</text>
-      <text x="110" y="290" text-anchor="middle" font-size="13" fill="currentColor" font-family="Georgia, serif">from the axioms</text>
-      <text x="310" y="290" text-anchor="middle" font-size="13" fill="currentColor" font-family="Georgia, serif">from an analyticity domain</text>
+  <a class="project" href="lean/">
+    <div>
+      <p class="eyebrow">Project 1 · Checked by a machine</p>
+      <h3>The S-matrix bootstrap in Lean</h3>
+      <p>Do the assumptions of the bootstrap follow from the axioms of quantum field theory? Starting from the Wightman axioms in 1+1 dimensions, and in parallel from an assumed analyticity domain, each step is proved and checked by the Lean proof assistant.</p>
+      <div class="facts" id="facts"></div>
+      <span class="go">Open the project and its map →</span>
+    </div>
+    <svg viewBox="0 0 300 170" aria-hidden="true">
+      <g stroke="var(--muted)" stroke-opacity=".6" stroke-width="2.5"><line x1="70" y1="162" x2="70" y2="8"/><line x1="130" y1="162" x2="130" y2="8"/><line x1="170" y1="162" x2="170" y2="58"/><line x1="230" y1="162" x2="230" y2="58"/></g>
+      <g id="miniA"></g><g id="miniB"></g>
+      <path d="M130 66 Q150 118 170 106" fill="none" stroke="var(--bridge)" stroke-width="3"/>
     </svg>
-    <figcaption>Two climbs, and the bridge where they meet.</figcaption>
-  </figure>
+  </a>
 
-  <p class="soon">
-    <a href="map/"><b>Open the map</b></a> of what is proved so far, statement by statement:
-    the two ladders, the constellation of all the Lean files, and what each theorem rests on.
-  </p>
+  <div class="next">More projects will appear here.</div>
 
-  <!--
-    To add a section, copy these lines to just above this comment's first line
-    and change the words:
+  <footer class="foot">
+    <span>The S-matrix Bootstrap · <a href="https://andreaguerr.github.io/">Andrea Guerrieri ↗</a></span>
+    <span id="snap"></span>
+  </footer>
+</div>
+<script>
+  const S = window.MAP_STATS || { meta: {}, ladders: { A: { rungs: [] }, B: { rungs: [] } } };
+  const f = n => (n || 0).toLocaleString('en-GB');
+  document.getElementById('facts').innerHTML = `<div><b>${f(S.meta.inRootFiles)}</b>Lean files in the main build</div><div><b>${f(S.meta.theorems)}</b>theorems and lemmas</div>`;
+  const NS = 'http://www.w3.org/2000/svg', col = { done: 'var(--done)', part: 'var(--part)', todo: 'var(--todo)' };
+  const put = (g, x, y, h, st) => { const r = document.createElementNS(NS, 'rect'); Object.entries({ x, y, width: 52, height: h, rx: 2, fill: col[st] }).forEach(([k, v]) => r.setAttribute(k, v)); document.getElementById(g).appendChild(r); };
+  S.ladders.A.rungs.forEach((r, i) => put('miniA', 74, 148 - i * 12.5, 9, r[2]));
+  S.ladders.B.rungs.forEach((r, i) => i === 0 ? put('miniB', 174, 110, 47, r[2]) : put('miniB', 174, 110 - i * 12.5, 9, r[2]));
 
-    <h2>A section title</h2>
-    <p>
-      A paragraph. A link looks like this:
-      <a href="https://arxiv.org">arXiv</a>.
-    </p>
-  -->
-
-  <footer>smatrixbootstrap.com · <a href="https://andreaguerr.github.io/">Andrea Guerrieri</a></footer>
-
-</main>
+  // ---- the collision: particles fly in, meet at S, fly out; every third time more come out ----
+  (function () {
+    const svg = document.getElementById('collide'); if (!svg) return;
+    const tracks = document.getElementById('tracks'), dots = document.getElementById('dots'), note = document.getElementById('note'), halo = document.getElementById('halo');
+    const C = [260, 190], R0 = 205, T_IN = 1300, T_OUT = 1700, T_REST = 500, PERIOD = T_IN + T_OUT + T_REST;
+    const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let n = 0, t0 = performance.now(), parts = [];
+    function setup() {
+      tracks.innerHTML = ''; dots.innerHTML = '';
+      const a = Math.random() * 0.5 - 0.25;                       // incoming direction (radians from horizontal)
+      const inA = [Math.PI + a, a];                               // from the left and from the right
+      const prod = (n % 3 === 2), k = prod ? 3 + Math.floor(Math.random() * 2) : 2;
+      const b = Math.random() * Math.PI;
+      const outA = prod ? Array.from({ length: k }, (_, i) => b + 2 * Math.PI * i / k + (Math.random() - .5) * .5)
+                        : [b, b + Math.PI];                       // back to back in the centre-of-mass frame
+      parts = inA.map(th => ({ th, dir: 'in', col: 'var(--a1)' })).concat(outA.map((th, i) => ({ th, dir: 'out', col: prod && i > 1 ? 'var(--part)' : 'var(--bridge)' })));
+      parts.forEach(p => {
+        const ex = C[0] + R0 * Math.cos(p.th), ey = C[1] - R0 * Math.sin(p.th) * .78;
+        p.ex = ex; p.ey = ey;
+        p.line = mk('line', { x1: p.dir === 'in' ? ex : C[0], y1: p.dir === 'in' ? ey : C[1], x2: p.dir === 'in' ? ex : C[0], y2: p.dir === 'in' ? ey : C[1], stroke: p.col, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-opacity': .45 }, tracks);
+        p.glow = mk('circle', { r: 9, fill: p.col, opacity: .35, filter: 'url(#soft)' }, dots);
+        p.dot = mk('circle', { r: 5.5, fill: p.col }, dots);
+      });
+      note.textContent = prod ? 'inelastic: new particles are produced' : 'elastic: two in, two out';
+      n++;
+    }
+    function frame(now) {
+      let t = now - t0; if (t > PERIOD) { t0 = now; t = 0; setup(); }
+      const e = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 2);
+      parts.forEach(p => {
+        let f, show;
+        if (p.dir === 'in') { f = e(t / T_IN); show = t < T_IN + 120; }
+        else { f = e((t - T_IN) / T_OUT); show = t >= T_IN; }
+        const x = p.dir === 'in' ? p.ex + (C[0] - p.ex) * f : C[0] + (p.ex - C[0]) * f;
+        const y = p.dir === 'in' ? p.ey + (C[1] - p.ey) * f : C[1] + (p.ey - C[1]) * f;
+        [p.dot, p.glow].forEach(d => { d.setAttribute('cx', x); d.setAttribute('cy', y); d.style.opacity = show ? '' : 0; });
+        p.line.setAttribute('x2', x); p.line.setAttribute('y2', y);
+        p.line.setAttribute('stroke-opacity', p.dir === 'in' ? (t < T_IN ? .45 : Math.max(0, .45 - (t - T_IN) / 900)) : (show ? .45 : 0));
+      });
+      const hit = Math.exp(-Math.pow((t - T_IN) / 160, 2));
+      halo.setAttribute('r', 70 + 26 * hit);
+      if (!reduce && !/freeze=/.test(location.hash)) requestAnimationFrame(frame);
+    }
+    const fz = location.hash.match(/freeze=(\d+)(?:,(\d+))?/);   // for checking a still: #freeze=<ms>[,<collision number>]
+    if (fz) { n = +(fz[2] || 0); setup(); const r0 = reduce; frame(t0 + +fz[1]); return; }
+    setup();
+    if (reduce) frame(t0 + T_IN + T_OUT * .7); else requestAnimationFrame(frame);
+  })();
+</script>
 </body>
 </html>

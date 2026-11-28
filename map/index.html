@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="common.css">
 <script src="data.js"></script>
 <script src="common.js"></script>
@@ -14,10 +15,10 @@
   .rung { cursor: pointer; } .rung:hover .box, .rung.sel .box { stroke: var(--ink); stroke-width: 2; }
   .flag, .bridge { cursor: pointer; } .flag:hover .tag { stroke-width: 2.5; }
   .bridge:hover .deck { stroke-width: 7; }
-  #panel .lean-stats { font: 13px system-ui, sans-serif; margin: 10px 0; }
-  #panel .thm-link { display: block; margin: 4px 0; font: 14px system-ui, sans-serif; color: var(--hyp); cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
-  #panel .files { font: 12px/1.7 system-ui, sans-serif; }
-  #panel .paper { font: 600 12px system-ui, sans-serif; color: var(--part); border: 1px solid var(--part); border-radius: 10px; padding: 1px 7px; margin-right: 4px; white-space: nowrap; }
+  #panel .lean-stats { font-size: 13.5px; margin: 10px 0; }
+  #panel .thm-link { display: block; margin: 4px 0; font: 600 14px var(--sans); color: var(--hyp); cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+  #panel .files { font-size: 13px; line-height: 1.7; }
+  #panel .paper { font: 600 12px var(--sans); color: var(--part); border: 1px solid var(--part); border-radius: 10px; padding: 1px 7px; margin-right: 4px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -146,7 +147,7 @@ Object.values(rungs).forEach(r => {
   el('rect', { class: 'box', x, y, width: W, height: H, rx: 7, fill: FILL[r.st], 'fill-opacity': r.st === 'todo' ? .3 : .9 }, g);
   const tcol = r.st === 'todo' ? 'var(--ink)' : '#fff';
   const fo = el('foreignObject', { x: x + 8, y: y + 4, width: W - 14, height: H - 6 }, g);
-  fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" style="font:12.5px/1.25 system-ui,sans-serif;color:${tcol}"><b style="display:inline-block;min-width:22px">${r.num}</b>${r.title}</div>`;
+  fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" style="font:12.5px/1.25 var(--sans);color:${tcol}"><b style="display:inline-block;min-width:22px">${r.num}</b>${r.title}</div>`;
   const fr = r.files.filter(([, v]) => v.inRoot);
   if (fr.length) el('text', { x: x + W - 8, y: y + H - 6, 'text-anchor': 'end', 'font-size': 10.5, style: `fill:${tcol};opacity:.85` }, g,
     `${fr.length} file${fr.length > 1 ? 's' : ''} · ${fmt(fr.reduce((t, [, v]) => t + v.theorems, 0))} theorems`);
@@ -206,8 +207,8 @@ function showRung(r, g) {
     ${NOTE[r.key] ? `<p class="src">${NOTE[r.key]}</p>` : ''}
     ${flags.length ? '<p class="src" style="margin-top:12px">Theorems on this rung:</p>' + flags.map(h => `<button class="thm-link" data-n="${h.name}">⚑ ${esc(h.title)}</button>`).join('') : ''}
     <p class="lean-stats">${inRoot ? `In the lab's main build: <b>${inRoot}</b> files, <b>${fmt(files.filter(([, v]) => v.inRoot).reduce((t, [, v]) => t + v.theorems, 0))}</b> theorems.` : 'Nothing in the main build yet.'}${files.length > inRoot ? ` Being written, not yet reviewed: ${files.length - inRoot} more file${files.length - inRoot > 1 ? 's' : ''}.` : ''}</p>
-    ${files.length ? `<details><summary>Show the Lean files</summary><div class="files">` + files.map(([m, v]) =>
-      `<div><span style="color:${v.sorry ? 'var(--open)' : v.inRoot ? 'var(--done)' : 'var(--muted)'}">${v.inRoot && !v.sorry ? '●' : '○'}</span> ${esc(m.split('.').pop())} <span class="src">${fmt(v.lines)} lines · ${v.theorems} theorems${v.sorry ? ' · an open step' : ''}</span></div>`).join('') +
+    ${files.length ? `<details><summary>What the files are about</summary><div class="files">` + files.filter(([, v]) => v.title).map(([m, v]) =>
+      `<div><span style="color:${v.sorry ? 'var(--open)' : v.inRoot ? 'var(--done)' : 'var(--muted)'}">${v.inRoot && !v.sorry ? '●' : '○'}</span> ${esc(v.title)} <span class="src">· ${v.theorems} theorems${v.sorry ? ' · an open step' : ''}</span></div>`).join('') +
       `<p class="src">● in the lab's main build · ○ being written, not yet reviewed · red: has an open step.</p></div></details>` : ''}
     <p class="src" style="margin-top:16px">Words and status checked by the lab against the Lean statements, 28 November.</p>`;
   panel.querySelectorAll('.thm-link').forEach(b => b.onclick = () => renderHeadline(panel, headOf(b.dataset.n)));
