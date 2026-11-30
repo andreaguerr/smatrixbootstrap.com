@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="map/common.css">
 <link rel="stylesheet" href="map/site.css">
-<script>window.SITE = { home: '#top', noGuide: true, tabs: [['#projects', 'Projects'], ['lean/', 'The S-matrix bootstrap in Lean'], ['https://andreaguerr.github.io/', 'Andrea Guerrieri ↗']] };</script>
+<script>window.SITE = { home: '#top', noGuide: true, tabs: [['#what', 'What is it?'], ['#learn', 'Learn the field'], ['#projects', 'Projects'], ['lean/', 'The S-matrix bootstrap in Lean']] };</script>
 <script src="map/stats.js"></script>
 <script src="map/common.js"></script>
 <style>
@@ -35,6 +35,24 @@
   .project svg { width: 100%; height: auto; }
   .next { border: 1.5px dashed var(--line); border-radius: 16px; padding: 22px 30px; color: var(--muted); font-size: 15px; margin: 0 0 40px; }
   @media (max-width: 900px) { .project { grid-template-columns: 1fr; } }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0 0 14px; }
+  .pr { border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--panel); }
+  .pr svg { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto 10px; overflow: visible; }
+  .pr h3 { margin: 0 0 6px; font-size: 18px; } .pr p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .pr-sum { color: var(--muted); font-size: 15.5px; line-height: 1.65; max-width: 52em; margin: 0 0 48px; }
+  .learn { columns: 2; column-gap: 40px; margin: 0 0 52px; }
+  .lg { break-inside: avoid; margin: 0 0 22px; }
+  .lg h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  .lg ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .lg li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .lg a { display: block; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
+  .lg a:hover { color: var(--accent); } .lg span { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 0 0 40px; }
+  .op { display: block; border: 1.5px dashed var(--line); border-radius: 14px; padding: 20px 24px; text-decoration: none; color: var(--ink); }
+  .op:hover { border-color: var(--accent); } .op h3 { margin: 0 0 6px; font-size: 18px; } .op p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .op .go { display: inline-block; margin-top: 10px; color: var(--accent); font-weight: 700; font-size: 14px; }
+  @media (max-width: 900px) { .principles, .open { grid-template-columns: 1fr; } .learn { columns: 1; } }
+
 </style>
 </head>
 <body id="top">
@@ -42,18 +60,18 @@
 
   <section class="hero">
     <div>
-      <p class="eyebrow">Projects on the S-matrix bootstrap</p>
+      <p class="eyebrow">A home for the S-matrix bootstrap</p>
       <h1 class="big">The S-matrix Bootstrap</h1>
       <p class="lead">What can unitarity, analyticity and crossing tell us about scattering?</p>
       <p class="body">
-        A home for projects on the S-matrix bootstrap by
-        <a href="https://andreaguerr.github.io/">Andrea Guerrieri</a>. The first one asks whether
-        the assumptions of the bootstrap follow from the axioms of quantum field theory, and
-        checks every step with a proof assistant.
+        The S-matrix bootstrap studies scattering from first principles. Instead of starting
+        from a Lagrangian, it starts from the properties every consistent theory must have,
+        and asks how much they allow. This site collects entry points to the field and
+        projects that build on it.
       </p>
       <div class="btns">
-        <a class="btn primary" href="#projects">See the projects ↓</a>
-        <a class="btn ghost2" href="https://andreaguerr.github.io/">Andrea Guerrieri ↗</a>
+        <a class="btn primary" href="#learn">Learn the field ↓</a>
+        <a class="btn ghost2" href="#projects">See the projects ↓</a>
       </div>
     </div>
     <figure class="fig">
@@ -78,6 +96,69 @@
     </figure>
   </section>
 
+  <h2 class="sec" id="what">What is the S-matrix bootstrap?</h2>
+  <section class="principles">
+    <div class="pr">
+      <svg viewBox="0 0 220 120" aria-hidden="true">
+        <circle cx="110" cy="60" r="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="44" y1="60" x2="176" y2="60" stroke="var(--muted)" stroke-opacity=".55"/><line x1="110" y1="6" x2="110" y2="114" stroke="var(--muted)" stroke-opacity=".55"/>
+        <line x1="110" y1="60" x2="138" y2="36" stroke="var(--bridge)" stroke-width="1.6"/><circle cx="138" cy="36" r="4.5" fill="var(--bridge)"/>
+        <text x="166" y="24" font-size="13" font-weight="700" style="fill:var(--accent)">|S| ≤ 1</text>
+        <text x="178" y="56" font-size="10" style="fill:var(--muted)">Re S</text><text x="116" y="12" font-size="10" style="fill:var(--muted)">Im S</text>
+      </svg>
+      <h3>Unitarity</h3>
+      <p>Probabilities add up to one. For physical scattering this bounds the amplitude: |S| ≤ 1, with equality only when no new particles are produced.</p>
+    </div>
+    <div class="pr">
+      <svg viewBox="0 0 220 120" aria-hidden="true">
+        <line x1="8" y1="66" x2="212" y2="66" stroke="var(--muted)" stroke-opacity=".45"/>
+        <path d="M8 66 l5 -6 l5 12 l5 -12 l5 12 l5 -12 l5 12 l5 -12 l5 12 l5 -12 l5 12 l5 -6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M150 66 l5 -6 l5 12 l5 -12 l5 12 l5 -12 l5 12 l5 -12 l5 12 l5 -12 l5 12 l5 -6" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <g stroke="var(--bridge)" stroke-width="3" stroke-linecap="round"><line x1="102" y1="58" x2="118" y2="74"/><line x1="118" y1="58" x2="102" y2="74"/></g>
+        <text x="110" y="46" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--bridge)">bound state</text>
+        <text x="38" y="96" text-anchor="middle" font-size="10.5" style="fill:var(--muted)">crossed channel, s ≤ 0</text><text x="182" y="96" text-anchor="middle" font-size="10.5" style="fill:var(--muted)">physical, s ≥ 4m²</text>
+        <text x="206" y="58" text-anchor="end" font-size="11" font-style="italic" style="fill:var(--muted)">s</text>
+      </svg>
+      <h3>Analyticity</h3>
+      <p>The amplitude is an analytic function of the energy. It is singular only where physics demands: poles for bound states, and cuts from the two-particle threshold (s = 4m², for particles of mass m) and from its crossed image.</p>
+    </div>
+    <div class="pr">
+      <svg viewBox="0 0 220 120" aria-hidden="true">
+        <defs><marker id="cr-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+        <g stroke-width="2" stroke-linecap="round"><line x1="12" y1="24" x2="48" y2="60" stroke="var(--a1)"/><line x1="12" y1="96" x2="48" y2="60" stroke="var(--a1)"/><line x1="48" y1="60" x2="84" y2="24" stroke="var(--bridge)"/><line x1="48" y1="60" x2="84" y2="96" stroke="var(--bridge)"/></g>
+        <circle cx="48" cy="60" r="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="6" y="20" font-size="10.5" style="fill:var(--muted)">a</text><text x="6" y="110" font-size="10.5" style="fill:var(--muted)">b</text><text x="86" y="20" font-size="10.5" style="fill:var(--muted)">c</text><text x="86" y="110" font-size="10.5" style="fill:var(--muted)">d</text>
+        <line x1="96" y1="60" x2="124" y2="60" stroke="var(--muted)" stroke-width="1.6" marker-start="url(#cr-ah)" marker-end="url(#cr-ah)"/>
+        <g stroke-width="2" stroke-linecap="round"><line x1="136" y1="24" x2="172" y2="60" stroke="var(--a1)"/><line x1="136" y1="96" x2="172" y2="60" stroke="var(--bridge)"/><line x1="172" y1="60" x2="208" y2="24" stroke="var(--a1)"/><line x1="172" y1="60" x2="208" y2="96" stroke="var(--bridge)"/></g>
+        <circle cx="172" cy="60" r="10" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+        <text x="130" y="20" font-size="10.5" style="fill:var(--muted)">a</text><text x="130" y="110" font-size="10.5" style="fill:var(--muted);text-decoration:overline">c</text><text x="210" y="20" font-size="10.5" style="fill:var(--muted);text-decoration:overline">b</text><text x="210" y="110" font-size="10.5" style="fill:var(--muted)">d</text>
+      </svg>
+      <h3>Crossing</h3>
+      <p>One function describes a process and its crossed versions, with incoming particles traded for outgoing antiparticles.</p>
+    </div>
+  </section>
+  <p class="pr-sum">Together, these principles carve out the space of consistent theories. The bootstrap maps that space, with numerical bounds and exact results, and finds where known theories such as QCD and string theory sit inside it.</p>
+
+  <h2 class="sec" id="learn">Learn the field</h2>
+  <section class="learn">
+    <div class="lg"><h3>Overviews</h3><ul>
+      <li><a href="https://arxiv.org/abs/2006.08221">An Analytical Toolkit for the S-matrix Bootstrap</a><span>Research paper · M. Correia, A. Sever, A. Zhiboedov · 2020</span></li>
+    </ul></div>
+    <div class="lg"><h3>Lecture notes</h3><ul>
+      <li><a href="https://indico.cern.ch/event/1228934/sessions/502580/attachments/2693151/4673856/Notes%20on%20S-matrix.pdf">Notes on the analytic S-matrix</a><span>A. Zhiboedov · Amplitudes 2023 Summer School, CERN</span></li>
+      <li><a href="https://teorica.fis.ucm.es/bootstrap2024/Sasha_LectureNotes.pdf">Notes on the gravitational S-matrix</a><span>A. Zhiboedov · Bootstrap 2024 school, UCM Madrid</span></li>
+      <li><a href="https://arxiv.org/abs/2306.05395">Physics of the Analytic S-Matrix</a><span>S. Mizera · 2023</span></li>
+    </ul></div>
+    <div class="lg"><h3>Recorded lectures</h3><ul>
+      <li><a href="https://www.ias.edu/video/s-matrix-bootstrap-part-1">S-matrix Bootstrap, four lectures</a><span>L. Córdova · Amplitudes 2024 Summer School, IAS</span></li>
+      <li><a href="https://www.youtube.com/watch?v=LyqSfjBCFTY">Numerical S-matrix Bootstrap, three lectures</a><span>A. Guerrieri · Bootstrap School 2021</span></li>
+    </ul></div>
+    <div class="lg"><h3>Community</h3><ul>
+      <li><a href="https://bootstrapcollaboration.com/">The Bootstrap Collaboration</a><span>Schools, conferences and resources across the bootstrap</span></li>
+      <li><a href="https://www.simonsfoundation.org/collaborations/nonperturbative-bootstrap/">Simons Collaboration on the Nonperturbative Bootstrap</a><span>Simons Foundation</span></li>
+    </ul></div>
+  </section>
+
   <h2 class="sec" id="projects">Projects</h2>
 
   <a class="project" href="lean/">
@@ -95,10 +176,21 @@
     </svg>
   </a>
 
-  <div class="next">More projects will appear here.</div>
+  <section class="open">
+    <a class="op" href="mailto:andrea.guerrieri@citystgeorges.ac.uk?subject=A%20theorem%20to%20formalize">
+      <h3>Propose a theorem to formalize</h3>
+      <p>Is there a statement of S-matrix theory you would like to see checked by a machine? Send it, with a reference, and it may join the map.</p>
+      <span class="go">Propose one →</span>
+    </a>
+    <a class="op" href="mailto:andrea.guerrieri@citystgeorges.ac.uk?subject=A%20project%20for%20smatrixbootstrap.com">
+      <h3>Have a project that belongs here?</h3>
+      <p>Data, code, notes or tools on the S-matrix bootstrap: this site is meant for the whole field. Get in touch.</p>
+      <span class="go">Get in touch →</span>
+    </a>
+  </section>
 
   <footer class="foot">
-    <span>The S-matrix Bootstrap · <a href="https://andreaguerr.github.io/">Andrea Guerrieri ↗</a></span>
+    <span>The S-matrix Bootstrap · run by <a href="https://andreaguerr.github.io/">Andrea Guerrieri</a>, City St George’s, University of London</span>
     <span id="snap"></span>
   </footer>
 </div>
