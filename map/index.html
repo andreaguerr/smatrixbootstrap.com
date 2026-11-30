@@ -38,7 +38,7 @@
 </main>
 <script>
 const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('svg'), panel = document.getElementById('panel');
-document.getElementById('stamp').textContent = 'Status and sentences checked by the lab, 28 November, 21:20.';
+document.getElementById('stamp').textContent = 'Status and sentences checked by the lab, 28–29 November.';
 function el(tag, attrs, parent, text) {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
@@ -63,7 +63,7 @@ const WORDS = {
   A10: 'Goal: dispersion relations, and crossing: the amplitude for one process is the analytic continuation of the amplitude for the crossed one.',
   A11: 'Goal: from unitarity and positivity, bounds on how fast amplitudes may grow (Martin, Froissart). These are statements in 3+1 dimensions.',
   A12: 'Goal: analyticity beyond what the axioms are known to give, towards maximal analyticity.',
-  B1: 'Assume S(θ) is analytic in the strip 0 < Im θ < π except for the pole of a bound state of the same mass m as the scattered particles, continuous up to the edges, of moderate growth, with crossing S(iπ − θ) = S(θ) and real analyticity, and with |S| ≤ 1 on the real line. Then the coupling of the bound state is bounded: |g²| ≤ 12√3 m⁴. The bound is reached only by one explicit amplitude (a single CDD factor, up to a sign).',
+  B1: 'Let m > 0 and let S(θ) be analytic in the strip 0 < Im θ < π except for at most simple poles at θ = 2πi/3 and θ = iπ/3 (a bound state of the mass m of the scattered particles, in the direct and in the crossed channel), continuous up to both edges, thresholds included, with |S(θ)| ≤ C·exp(B·e<sup>c|Re θ|</sup>) in the strip at large |Re θ| for some c < 1 (this condition cannot be dropped), with crossing S(iπ − θ) = S(θ) and real analyticity S(−θ̄) = conj S(θ) in the strip, and |S(θ)| ≤ 1 for real θ > 0. Write S = 1 + iT/(4m² sinh θ) with s = 2m²(1 + cosh θ), and g² = −Res<sub>s=m²</sub> T. Then g² is real and |g²| ≤ 12√3 m⁴. Equality holds exactly for S = ±f, f = (sinh θ + i√3/2)/(sinh θ − i√3/2), a single CDD factor, so the sign of g² does not follow from these hypotheses.',
   B2: 'The maximum principle on the strip when S on the edges is only a distribution: if the boundary values are, away from finitely many points, functions bounded by 1 almost everywhere, and S has moderate growth, then |S| ≤ 1 inside the strip (with the usual factors for poles), and S tends to its boundary values at almost every point.',
   B3: 'Where |S| = 1 on an interval (only elastic scattering), S continues through it to a second sheet; the continuation is unique. Poles on one sheet are zeros on the other.',
   B4: 'With crossing, the two sheets glue into one function on the rapidity plane cut along the inelastic parts of the lines Im θ = 0, ±π, ±2π, …; it is periodic under θ → θ + 2πi. If |S| = 1 on the whole real line, there is no cut and the function lives on the whole plane.',
@@ -79,7 +79,7 @@ A.forEach(([n, t, st], i) => rungs['A' + n] = { key: 'A' + n, side: 'A', num: n,
 const SUB = [['B1', 'The strip: the coupling bound'], ['B2', 'Boundary values as distributions'],
   ['B3', 'Reflection and the second sheet'], ['B4', 'Two sheets: the whole rapidity plane'],
   ['B5', 'Purely elastic amplitudes: the classification'], ['B6', 'Inelasticity: absorption and thresholds']];
-SUB.forEach(([k, t], i) => rungs[k] = { key: k, side: 'B', num: '', title: t, st: k === 'B1' ? 'built' : B[0][2], row: i + 1, group: true });
+SUB.forEach(([k, t], i) => rungs[k] = { key: k, side: 'B', num: '', title: t, st: B[0][2], row: i + 1, group: true });
 B.slice(1).forEach(([n, t, st], i) => rungs['B' + n] = { key: 'B' + n, side: 'B', num: n, title: t, st, row: SUB.length + 1 + i });
 
 // which Lean files belong to which rung (by folder, and by file for the shared folders)
@@ -109,11 +109,11 @@ Object.entries(D.modules).forEach(([m, v]) => { const k = rungOf(m, v); if (k) r
 const NOTE = {
   A3: 'A second model is being built (the free field plus a cubic Wick term): its field is in the main build; that it satisfies the axioms is not yet proved.',
   A9: 'The edge-of-the-wedge files were written early and parked here by the lab; one statement (Theorem D) still has an open step. The files on causal distributions (splitting a commutator into retarded and advanced parts) are being written.',
-  B1: 'The written proof of this bound is refereed and audited; the Lean files are built and in the main build, but their statements have not yet been independently reviewed. The lab has queued that review.',
+  B1: 'Checked in Lean for boundary values continuous up to the edges, thresholds included; the written proof covers bounded measurable boundary values. Reviewed by three independent referees.',
   B2: 'What is proved here is the maximum principle; the coupling bound itself is not stated for distributional boundary values.',
 };
 const FLAG = { 'SMatrix.FreeField.exists_isWightman_one': ['A3', 'the axioms have a model'], 'SMatrix.Analyticity.pctTheoremOne_of_bundles': ['A5', 'PCT'],
-  'SMatrix.Scattering.norm_sFun_le': ['A8', '|S| ≤ 1'], 'SMatrix.Strip.norm_coupling_le_of_mass': ['B1', 'coupling bound'],
+  'SMatrix.Scattering.norm_sFun_le': ['A8', '|S| ≤ 1'], 'SMatrix.Strip.coupling_bound_of_mass': ['B1', 'coupling bound'],
   'SMatrix.Conditional.elastic_classification_of_crossing': ['B5', 'classification'] };
 const headOf = n => D.headlines.find(h => h.name === n);
 
