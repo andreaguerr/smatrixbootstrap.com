@@ -5,6 +5,7 @@ const AREA_GROUP = {
   WightmanFunctions: ['Wightman functions', 'var(--a3)'],
   Tube: ['Analyticity', 'var(--a4)'], EdgeOfWedge: ['Analyticity', 'var(--a4)'], Causal: ['Analyticity', 'var(--a4)'], Analyticity: ['Analyticity', 'var(--a4)'],
   OneParticle: ['One particle', 'var(--a5)'], Scattering: ['Scattering', 'var(--a6)'],
+  MomentumAnalyticity: ['Momentum-space analyticity', 'var(--a7)'],
   Strip: ['Second line (from hypotheses)', 'var(--hyp)'], StripDist: ['Second line (from hypotheses)', 'var(--hyp)'], Conditional: ['Second line (from hypotheses)', 'var(--hyp)'],
 };
 const areaColor = a => (AREA_GROUP[a] || ['', 'var(--muted)'])[1];
@@ -80,6 +81,7 @@ const RUNG_NAME = { A1: 'Space-time', A2: 'The axioms', A3: 'Models', A4: 'Wight
   A6: 'One particle', A7: 'Haag–Ruelle scattering', A8: 'S(θ) in 1+1', A9: 'Momentum-space analyticity',
   B1: 'The strip', B2: 'Distributions', B3: 'Second sheet', B4: 'Two sheets', B5: 'Elastic classification', B6: 'Thresholds', B10: 'N thresholds' };
 function rungOfFile(m, v) {
+  if (v && v.rung) return v.rung;
   const f = m.split('.').pop();
   const R8 = ['TwoBody', 'Multiplier', 'Reduction', 'SFunction', 'Elastic', 'Bridge', 'ForwardForm', 'ForwardFormTranslation'];
   const BY = { Structures: 'B3', Reflection: 'B3', SecondSheet: 'B3', SheetComplements: 'B3', TwoSheets: 'B4', TwoSheetsComplements: 'B4', WindowTwoSheets: 'B6', Turns: 'B6',

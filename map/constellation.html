@@ -38,7 +38,8 @@ svg.attr('viewBox', [0, 0, W, H]);
 const groups = [...new Set(Object.values(AREA_GROUP).map(g => g[0]))];
 document.getElementById('legend').innerHTML = groups.map(g => `<span><i style="background:${Object.values(AREA_GROUP).find(x => x[0] === g)[1]};border-radius:50%"></i>${g}</span>`).join('') +
   '<span>○ dashed: being written, not yet reviewed</span><span style="color:var(--open)">● red ring: an open step (sorry)</span>';
-const nodes = Object.entries(D.modules).map(([id, v]) => ({ id, ...v, r: 2.5 + Math.sqrt(v.lines) / 7 }));
+const NMOD = Object.keys(D.modules).length, SHRINK = Math.min(1, Math.sqrt(320 / NMOD) * 1.15);
+const nodes = Object.entries(D.modules).map(([id, v]) => ({ id, ...v, r: (2.5 + Math.sqrt(v.lines) / 7) * SHRINK }));
 const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
 const links = nodes.flatMap(n => n.imports.filter(i => byId[i]).map(i => ({ source: n.id, target: i })));
 // cluster centres by group, laid out on an ellipse
@@ -54,7 +55,12 @@ const sim = d3.forceSimulation(nodes)
   .stop();
 for (let i = 0; i < 400; i++) sim.tick();
 const g = svg.append('g');
-svg.call(d3.zoom().scaleExtent([.4, 6]).on('zoom', e => g.attr('transform', e.transform)));
+const zoom = d3.zoom().scaleExtent([.2, 8]).on('zoom', e => g.attr('transform', e.transform));
+svg.call(zoom);
+// fit the whole library in the view
+{ const pad = 40, x0 = d3.min(nodes, n => n.x - n.r), x1 = d3.max(nodes, n => n.x + n.r), y0 = d3.min(nodes, n => n.y - n.r) - 24, y1 = d3.max(nodes, n => n.y + n.r);
+  const k = Math.min(1, (W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k)); }
 const link = g.append('g').selectAll('line').data(links).join('line').attr('class', 'link')
   .attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
 const node = g.append('g').selectAll('circle').data(nodes).join('circle').attr('class', 'node')
@@ -66,7 +72,7 @@ const node = g.append('g').selectAll('circle').data(nodes).join('circle').attr('
 // group labels
 g.append('g').selectAll('text').data(groups).join('text').attr('text-anchor', 'middle')
   .attr('x', d => d3.mean(nodes.filter(n => grp(n) === d), n => n.x)).attr('y', d => d3.min(nodes.filter(n => grp(n) === d), n => n.y) - 10)
-  .attr('font-size', 13).attr('font-weight', 600).style('fill', 'var(--muted)').text(d => d);
+  .attr('font-size', 13 / Math.max(.45, SHRINK)).attr('font-weight', 600).style('fill', 'var(--muted)').text(d => d);
 // headline stars
 const heads = D.headlines.map(h => ({ h, n: byId[h.module] }));
 const star = g.append('g').selectAll('path').data(heads).join('path').attr('class', 'star')

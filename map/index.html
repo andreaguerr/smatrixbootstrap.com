@@ -89,6 +89,7 @@ const BYFILE = { Structures: 'B3', Reflection: 'B3', SecondSheet: 'B3', SheetCom
   Blaschke: 'B5', BlaschkeComplements: 'B5', PurelyElastic: 'B5', PurelyElasticComplements: 'B5', ElasticClassification: 'B5', ElasticComplements: 'B5', StripHarmonic: 'B5', StripHarmonicComplements: 'B5', FiniteDivisorUsed: 'B5',
   AbsorptionReflection: 'B6', AbsorptionComplements: 'B6', ThresholdMonodromy: 'B6', LogThresholdModel: 'B6', LogThresholdSheets: 'B6', ThresholdNormalForm: 'B6', ManyThresholds: 'B10' };
 function rungOf(m, v) {
+  if (v.rung) return v.rung;
   const f = m.split('.').pop();
   switch (v.area) {
     case 'Axioms': return ['Minkowski', 'Boost'].includes(f) ? 'A1' : 'A2';
