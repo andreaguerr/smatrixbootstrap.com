@@ -23,8 +23,8 @@
 </head>
 <body>
 <header>
-  <h1>Two ladders to the S-matrix</h1>
-  <div class="sub">The project as two climbs. Click a rung, a flag or the bridge.</div>
+  <h1>Ladders to the S-matrix</h1>
+  <div class="sub">The project as three climbs. Click a rung, a flag or the bridge.</div>
   <nav class="sketches"><a href="../">← smatrixbootstrap.com</a><a class="on" href="index.html">Two ladders</a><a href="constellation.html">Constellation</a><a href="tree.html">What a theorem rests on</a></nav>
 </header>
 <div class="legend">
@@ -33,7 +33,7 @@
   <span class="stamp" id="stamp"></span>
 </div>
 <main>
-  <div id="stage"><svg id="svg" viewBox="0 0 1100 850" style="width:100%;height:auto;max-height:calc(100vh - 150px);display:block;margin:auto"></svg></div>
+  <div id="stage"><svg id="svg" viewBox="-25 0 1550 870" style="width:100%;height:auto;max-height:calc(100vh - 150px);display:block;margin:auto"></svg></div>
   <aside id="panel"></aside>
 </main>
 <script>
@@ -73,6 +73,15 @@ const WORDS = {
   B11: 'Absorptions that are not single-valued, and the global picture of all sheets. Done so far, for two thresholds: the turns, the criterion for them to commute, and an explicit amplitude where they do not. The general case and the global picture are not started in Lean.',
   B12: 'All production cuts at once, with the absorptions as inputs: S continues through every cut exactly when every absorption does, and the turns form a group that is in general not commutative. <span class="paper">Proved on paper; not in Lean.</span>',
   B13: 'The same programme in 3+1 dimensions: on hold.',
+  F1: "A wedge-local theory in 1+1 dimensions is: a Hilbert space; the translations, given as two commuting, strongly continuous one-parameter unitary groups, one for each light ray; one algebra R of bounded operators (a von Neumann algebra), the observables of the right wedge x¹ ≥ |x⁰|, which the translations by the vectors of this wedge map into itself; and a vacuum, a unit vector invariant under the translations, unique up to a factor, and cyclic for R and for its commutant, which stands for the left wedge. No field, no observable of a bounded region and no boost is assumed; positive energy is a separate condition, not part of the definition, and none of the statements below assumes it. Proved in Lean: the commutant, taken with the two light-ray groups exchanged (a reflection of space), is again such a theory; the right-moving waves (the vectors that the translations along one light ray leave unchanged) and the left-moving waves form two closed subspaces, and the product of the projections on them is the projection on the vacuum. The only theory constructed at this rung consists of the vacuum alone.",
+  F2: "In every wedge-local theory (positive energy is not used): translate an observable F of the wedge algebra along a light ray and average over a window of times centred at T whose width grows like |T|^ε, 0 < ε < 1. For one light ray as T → +∞, and for the other as T → −∞, the averages converge strongly to an operator Φ(F) of the same algebra, the asymptotic field. It does not depend on the window or on ε, satisfies ‖Φ(F)‖ ≤ ‖F‖ and Φ(F*) = Φ(F)*, and applied to the vacuum it gives the right-moving (or the left-moving) part of FΩ. The same holds on the commutant with the two time directions exchanged: four limits in all. The proof rests on a mean ergodic theorem for averages of this kind, also proved in Lean.",
+  F3: "In every wedge-local theory, a right-moving wave ξ and a left-moving wave η have an outgoing product ξ ×out η and an incoming product ξ ×in η; each is bilinear and continuous, satisfies ⟨ξ₁ × η₁, ξ₂ × η₂⟩ = ⟨ξ₁, ξ₂⟩⟨η₁, η₂⟩, and is fixed by its values on the waves that the asymptotic fields create from the vacuum. The scattering operator S is the only isometry from the closed span of the outgoing products onto the closed span of the incoming products with S(ξ ×out η) = ξ ×in η; it commutes with the translations, and ⟨ξ′ ×out η′, ξ ×in η⟩ is its matrix element between the outgoing products ξ′ ×out η′ and ξ ×out η. Asymptotic completeness (both spans are the whole space) is a definition: it does not follow from the axioms (Lean has a wedge-local theory without it) and is proved only for particular models. The two products coincide, and then S = 1, exactly when every observable A of the wedge for which AΩ is a right-moving wave commutes with every observable B of the wedge for which BΩ is a left-moving wave; this holds when the wedge algebra is abelian. A toy model in Lean, on the space ℓ²(ℤ²), has waves, is complete and has S = 1, but has no positive energy. No theory with S ≠ 1 is constructed, so no statement here tells S from its inverse.",
+  F4: "Analysis on L²(ℝ, dθ); at rung F6 this space serves as the one-particle space of each direction of motion (θ the rapidity, p = e^θ the momentum). The functions holomorphic in the strip 0 < Im θ < π whose horizontal slices are square-integrable with a common bound are exactly the Fourier integrals F(θ) = (1/2π)∫g(k)e^{ikθ}dk with ∫|g(k)|²(1 + e^{−2πk})dk finite (a Paley–Wiener theorem for the strip), and have L² boundary values on both edges. The lower boundary values of those that are real on the middle line Im θ = π/2 form a closed real subspace H₀; it is standard (H₀ + iH₀ is dense, H₀ ∩ iH₀ = {0}) and its symplectic complement {ξ : Im⟨k, ξ⟩ = 0 for all k in H₀} is its complex conjugate. A function Ψ bounded and holomorphic in the strip acts on boundary values by F₀ ↦ (ΨF)₀, a bounded operator that commutes with the translations, which act as multiplication by exp(it·e^θ); if Ψ is real on the middle line this operator maps H₀ into itself; for t ≥ 0 the translations map H₀ into itself. That H₀ belongs to a half-line is proved at rung F6.",
+  F5: "On the same space: a bounded operator V commutes with the translations exp(it·e^θ), t ≥ 0, and maps H₀ into itself if and only if it is the multiplication by the boundary values on the positive real axis, at p = e^θ, of a function ϕ(p) that is analytic and bounded in the upper half-plane Im p > 0 with ϕ(−p̄) = conj ϕ(p) (boundary values as limits in the mean; pointwise limits are not proved). Then ϕ is unique, ‖V‖ = sup |ϕ|, and V is unitary exactly when these boundary values have modulus 1 almost everywhere on the positive real axis. For such operators analyticity and boundedness in the upper half-plane are therefore conclusions, not assumptions. Checked on examples: e^{iκp} with κ ≥ 0, (4i − p)/(4i + p) and e^{−ib/p} with b ≥ 0 are such functions; e^{−iκp} with κ > 0 and the constant i are not. Also proved: if such a ϕ is continuous and bounded on the closed half-plane without the origin, and f, g are real smooth functions of compact support, f supported in the half-line x < 0 and g in the half-line x > 0, then Im ∫₀^∞ p·conj f̂(p)·ϕ(p)·ĝ(p) dp = 0, with f̂(p) = ∫e^{ipx}f(x)dx. (In words: at the one-particle level, a current smeared in the left half-line commutes with a current smeared in the right half-line and multiplied by ϕ. The words are an interpretation; the formula is what is proved. For ϕ = e^{−iκp}, κ > 0, the imaginary part is not zero for suitable f and g: also proved.) No scattering theory enters this rung: that the S-matrix of a theory is such an operator is not proved.",
+  F6: "A model of rungs F1 to F3: the free chiral current, with one right-moving and one left-moving part. One-particle space: two copies of L²(ℝ, dθ), the two light-ray translations acting through the energies e^θ; Hilbert space: the closed span of the exponential (coherent) vectors over it (in Lean it is not identified with the symmetric Fock space); wedge algebra: generated by the Weyl operators W(f) with f in a real subspace made of H₀ and its conjugate. Proved in Lean: this is a wedge-local theory with positive energy, with waves in both directions and with a wedge algebra that is not abelian; it is asymptotically complete and its outgoing and incoming products coincide, so S = 1. In position space, also proved: for a real smooth function g of compact support let k_g(θ) = −i·e^θ·ĝ(e^θ), ĝ(p) = ∫e^{ipx}g(x)dx, and let W(g) be the Weyl operator of k_g on one of the two copies (it stands for the exponential of the current smeared with g; the currents themselves are not defined in Lean). Then H₀ is the closure of the vectors k_g with g supported in the right half-line (its conjugate, of those with g in the left half-line); the operators W(g) smeared in the wedge (for the right-mover, g a function of x⁰ − x¹ supported in the negative half-line; for the left-mover, of x⁰ + x¹ supported in the positive half-line) generate the wedge algebra, those smeared in the opposite half-lines commute with it, and W(g)W(h) = e^{−iπ∫g h′}·W(g + h) on each copy. Not proved: that the currents of the opposite wedge generate the commutant (duality), and anything about observables of bounded regions. Since S = 1, nothing in this model tells S from its inverse.",
+  F7: "Complex analysis only; no field theory enters. Let S(s) be analytic in the upper half-plane Im s > 0 with |S(s)| ≤ 1 there, and let S(iy) = exp(−y/4 + γ₃y³) + o(y³) as y → 0⁺ with γ₃ real (formally this is S = e<sup>2iδ</sup>, 2δ = s/4 + γ₃s³ + …, at s = iy; that this is the low-energy form for a flux tube with one transverse direction, in units of the string length, is taken from the flux-tube literature and is not a Lean statement). Then γ₃ ≥ −1/768, and γ₃ = −1/768 if and only if S(s) = (8i − s)/(8i + s) for Im s > 0. More generally S(iy) = exp(−ay − iα₂y² + by³) + o(y³) with a > 0 and α₂, b real gives b ≥ α₂²/a − a³/12, with equality for exactly one function. Assumed, not derived: analyticity and the bound |S| ≤ 1 in the whole half-plane (modulus one at real s alone does not give it: exp(i(s/4 − s³)) has modulus one on the real axis, γ₃ = −1, and is not bounded by 1 above it; this is a Lean statement); the expansion on the imaginary axis; that the S-matrix of a flux tube is such a function. Not used: crossing, the real axis, higher orders. The same bound holds for the function ϕ(p) of an operator of rung F5 of norm at most 1, when ϕ has this expansion at p = iy, and exactly one such operator attains it; no relation between p and s is fixed in Lean.",
+  F8: "Goal: a model whose scattering operator is not 1.",
+  F9: "Goal: analyticity of the scattering operator of two waves, from the axioms.",
 };
 const rungs = {};
 A.forEach(([n, t, st], i) => rungs['A' + n] = { key: 'A' + n, side: 'A', num: n, title: t, st, row: i + 1 });
@@ -81,6 +90,8 @@ const SUB = [['B1', 'The strip: the coupling bound'], ['B2', 'Boundary values as
   ['B5', 'Purely elastic amplitudes: the classification'], ['B6', 'Inelasticity: absorption and thresholds']];
 SUB.forEach(([k, t], i) => rungs[k] = { key: k, side: 'B', num: '', title: t, st: B[0][2], row: i + 1, group: true });
 B.slice(1).forEach(([n, t, st], i) => rungs['B' + n] = { key: 'B' + n, side: 'B', num: n, title: t, st, row: SUB.length + 1 + i });
+const F = D.ladders.F ? D.ladders.F.rungs : [];
+F.forEach(([n, t, st], i) => rungs['F' + n] = { key: 'F' + n, side: 'F', num: n, title: t, st, row: i + 1 });
 
 // which Lean files belong to which rung (by folder, and by file for the shared folders)
 const R8 = ['TwoBody', 'Multiplier', 'Reduction', 'SFunction', 'Elastic', 'Bridge', 'ForwardForm', 'ForwardFormTranslation'];
@@ -108,6 +119,8 @@ function rungOf(m, v) {
 Object.values(rungs).forEach(r => r.files = []);
 Object.entries(D.modules).forEach(([m, v]) => { const k = rungOf(m, v); if (k) rungs[k].files.push([m, v]); });
 const NOTE = {
+  F1: 'This line has axioms of its own: it does not start from the Wightman axioms of the first ladder, and no theorem joins it to the other two ladders.',
+  F7: "The bound of this rung is equation (14) of <a href=\"https://arxiv.org/abs/1906.08098\">arXiv:1906.08098</a> (Flux Tube S-matrix Bootstrap). Here the bound, and the statement that exactly one function attains it, are machine-checked, with analyticity, the bound |S| ≤ 1 and the low-energy expansion as hypotheses.<br><br>Related: the Flux Tube Atlas (<a href=\"https://fluxtubes.com/\">fluxtubes.com</a>) collects data on the same physical object, the confining flux tube of Yang–Mills theory, studied in anti-de Sitter space: scaling dimensions and OPE coefficients (<a href=\"https://arxiv.org/abs/2508.08250\">arXiv:2508.08250</a>, <a href=\"https://arxiv.org/abs/2602.16694\">arXiv:2602.16694</a>). This ladder is about the flat-space side, the scattering of the massless excitations of a long flux tube. The relation is the physical setting only: no statement here concerns a quantity of the atlas, uses its data or is compared with it, and no object of the library is shown to be a flux tube.",
   A3: 'A second model is being built (the free field plus a cubic Wick term): its field is in the main build; that it satisfies the axioms is not yet proved.',
   A9: 'The edge-of-the-wedge files were written early and parked here by the lab; one statement (Theorem D) still has an open step. The files on causal distributions (splitting a commutator into retarded and advanced parts) are being written.',
   B1: 'Checked in Lean for boundary values continuous up to the edges, thresholds included; the written proof covers bounded measurable boundary values. Reviewed by three independent referees.',
@@ -115,31 +128,36 @@ const NOTE = {
 };
 const FLAG = { 'SMatrix.FreeField.exists_isWightman_one': ['A3', 'the axioms have a model'], 'SMatrix.Analyticity.pctTheoremOne_of_bundles': ['A5', 'PCT'],
   'SMatrix.Scattering.norm_sFun_le': ['A8', '|S| ≤ 1'], 'SMatrix.Strip.coupling_bound_of_mass': ['B1', 'coupling bound'],
-  'SMatrix.Conditional.elastic_classification_of_crossing': ['B5', 'classification'] };
+  'SMatrix.Conditional.elastic_classification_of_crossing': ['B5', 'classification'],
+  'SMatrix.Massless.flux_tube_bound': ['F7', 'γ₃ ≥ −1/768'], 'SMatrix.StripHalfPlane.halfPlane_theorem': ['F5', 'wedge operators'],
+  'SMatrix.ChiralScattering.chiralTriple_complete_trivialScattering_positiveEnergy_hasWaves_not_comm': ['F6', 'free chiral current'] };
 const headOf = n => D.headlines.find(h => h.name === n);
 
 // ---- geometry ----
-const ROW = 56, Y0 = 760, H = 44, W = 250, XA = 230, XB = 660;
+const ROW = 56, Y0 = 760, H = 44, W = 250, XA = 200, XB = 610, XF = 1085;
 const yOf = r => Y0 - (r.row - 1) * ROW;
-const xOf = r => r.side === 'A' ? XA : XB;
+const xOf = r => r.side === 'A' ? XA : (r.side === 'F' ? XF : XB);
 
 // mountains: two peaks with a soft gradient and snow
 const defs = el('defs', {});
 const lg = el('linearGradient', { id: 'mt', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
 el('stop', { offset: '0', 'stop-color': 'var(--muted)', 'stop-opacity': .38 }, lg);
 el('stop', { offset: '1', 'stop-color': 'var(--muted)', 'stop-opacity': .05 }, lg);
-el('path', { d: 'M40 850 L170 470 L355 40 L520 330 L590 290 L785 130 L990 520 L1100 850 Z', fill: 'url(#mt)' });
-el('path', { d: 'M355 40 L394 124 L372 112 L355 128 L336 108 L318 120 Z', fill: 'var(--panel)', opacity: .9 });
-el('path', { d: 'M785 130 L825 218 L801 206 L785 222 L769 204 L749 210 Z', fill: 'var(--panel)', opacity: .9 });
-el('text', { x: 355, y: 28, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'the S-matrix from the axioms');
-el('text', { x: 785, y: 118, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'maximal analyticity');
+el('path', { d: 'M20 850 L140 470 L325 40 L480 330 L550 290 L735 130 L940 520 L1060 640 L1210 260 L1420 640 L1500 850 Z', fill: 'url(#mt)' });
+el('path', { d: 'M1210 260 L1245 330 L1225 320 L1210 334 L1195 318 L1177 324 Z', fill: 'var(--panel)', opacity: .9 });
+el('text', { x: 1210, y: 248, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'the flux-tube S-matrix');
+el('path', { d: 'M325 40 L364 124 L342 112 L325 128 L306 108 L288 120 Z', fill: 'var(--panel)', opacity: .9 });
+el('path', { d: 'M735 130 L775 218 L751 206 L735 222 L719 204 L699 210 Z', fill: 'var(--panel)', opacity: .9 });
+el('text', { x: 325, y: 28, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'the S-matrix from the axioms');
+el('text', { x: 735, y: 118, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'maximal analyticity');
 
 // ladder rails and titles
-[['A', XA, 12], ['B', XB, SUB.length + B.length - 1]].forEach(([s, x, n]) => {
+[['A', XA, 12], ['B', XB, SUB.length + B.length - 1]].concat(F.length ? [['F', XF, F.length]] : []).forEach(([s, x, n]) => {
   const top = Y0 - (n - 1) * ROW - 14;
   el('line', { x1: x - 7, y1: Y0 + H + 10, x2: x - 7, y2: top, stroke: 'var(--muted)', 'stroke-width': 4, 'stroke-linecap': 'round' });
   el('line', { x1: x + W + 7, y1: Y0 + H + 10, x2: x + W + 7, y2: top, stroke: 'var(--muted)', 'stroke-width': 4, 'stroke-linecap': 'round' });
   el('text', { x: x + W / 2, y: Y0 + H + 34, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700 }, null, D.ladders[s].title);
+  if (D.ladders[s].subtitle) el('text', { x: x + W / 2, y: Y0 + H + 52, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:var(--muted)' }, null, D.ladders[s].subtitle);
 });
 
 // rungs
@@ -164,7 +182,7 @@ Object.values(rungs).forEach(r => {
 Object.entries(FLAG).forEach(([name, [k, label]]) => {
   const r = rungs[k], h = headOf(name); if (!h) return;
   const left = r.side === 'A', y = yOf(r) + H / 2;
-  const x0 = left ? XA - 7 : XB + W + 54;
+  const x0 = left ? XA - 7 : (r.side === 'F' ? XF + W + 7 : XB + W + 54);
   const w = 16 + label.length * 7.2, xt = left ? x0 - 18 - w : x0 + 18;
   const g = el('g', { class: 'flag' });
   el('line', { x1: x0, y1: y, x2: left ? xt + w : xt, y2: y, stroke: 'var(--hyp)', 'stroke-width': 2 }, g);
@@ -201,7 +219,7 @@ function showRung(r, g) {
   const th = files.reduce((t, [, v]) => t + v.theorems, 0), inRoot = files.filter(([, v]) => v.inRoot).length;
   const flags = Object.entries(FLAG).filter(([, [k]]) => k === r.key).map(([n]) => headOf(n)).filter(Boolean);
   if (r.key === 'A8' || r.key === 'B5') flags.push(headOf('SMatrix.Scattering.unitarityBoundOn_of_isBoundaryAmplitude'));
-  panel.innerHTML = `<p class="kicker">${r.side === 'A' ? 'From the axioms' : 'From an analyticity domain'} · rung ${r.num || '1–9'}</p>
+  panel.innerHTML = `<p class="kicker">${r.side === 'A' ? 'From the axioms' : (r.side === 'F' ? 'Flux tube S-matrix' : 'From an analyticity domain')} · rung ${r.num || '1–9'}</p>
     <h2>${r.title}</h2>
     <p class="words">${WORDS[r.key] || ''}</p>
     <div class="chips"><span class="chip ${r.st === 'done' ? 'ok' : 'muted'}">${WORD[r.st]}</span></div>
@@ -214,9 +232,10 @@ function showRung(r, g) {
     <p class="src" style="margin-top:16px">Words and status checked by the lab against the Lean statements, 28 November.</p>`;
   panel.querySelectorAll('.thm-link').forEach(b => b.onclick = () => renderHeadline(panel, headOf(b.dataset.n)));
 }
-function intro() { select(null); panel.innerHTML = `<p class="kicker">How to read this</p><h2>Two climbs, one bridge</h2>
+function intro() { select(null); panel.innerHTML = `<p class="kicker">How to read this</p><h2>Three climbs, one bridge</h2>
 <p class="words">On the left, the lab climbs from the axioms of quantum field theory up to the S-matrix. On the right, it starts from an assumption: that the amplitude is analytic in the strip, crossing-symmetric, and unitary on the real line. Then it works out what follows.</p>
 <p>The red bridge is where the two climbs meet in Lean today. The bound |S| ≤ 1, proved on the left from the axioms, gives the right-hand ladder the unitarity it had only assumed. The bridge rests on one stated hypothesis: that a function continuous on an open set of real rapidities agrees there, almost everywhere, with the S of the theory.</p>
+<p>The third ladder, on the right, is the flux-tube S-matrix: massless scattering in 1+1 dimensions, from axioms of its own (wedge-local theories) up to a machine-checked bound on the first correction to the low-energy phase of a flux tube. No theorem joins it to the other two yet.</p>
 <p class="src">Click any rung for what it says and what is in Lean there. Flags are headline theorems.</p>
 <p class="stamp">${stampText()}</p>`; }
 intro();

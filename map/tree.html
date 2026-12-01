@@ -89,8 +89,8 @@ function draw() {
     .attr('transform', d => `translate(${d.y},${d.x - 26})`)
     .on('click', function (e, d) { toggle(d.data); info(d.data); });
   n.append('foreignObject').attr('width', CW).attr('height', 56).html(d => {
-    const x = d.data, c = areaColor(areaOf(x.name)), last = x.name.split('.').pop();
-    const words = x.title || x.g.t || last;
+    const x = d.data, c = areaColor(areaOf(x.name)), last = x.g.h ? '' : x.name.split('.').pop();
+    const words = x.title || x.g.t || last || 'A definition of the library';
     const more = !x.open && !x.dup && x.g.d.length ? `<span class="more">+${x.g.d.length}</span>` : (x.dup ? '<span class="more">↺</span>' : '');
     return `<div xmlns="http://www.w3.org/1999/xhtml" class="card" style="--c:${c}">${more}<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(words)}">${sup(esc(words))}</div><div class="ln">${isThm(x.g.k) ? 'theorem' : 'definition'}</div></div>`;
   });
@@ -107,7 +107,7 @@ function info(n) {
     <p class="words">${sup(esc(n.g.t || 'No description in the file.'))}</p>
     <p class="src">${esc(rungLabel(rk))}</p>
     <p class="src">A ${isThm(n.g.k) ? 'theorem' : 'definition'}. It uses ${n.g.d.length} other statements; ${users} statements in this picture use it.${n.dup ? ' It already appears higher up in the tree.' : ''}</p>
-    <details><summary>Show the Lean name</summary><p style="font:12.5px var(--mono);margin:8px 0">${esc(n.name.replace(/^SMatrix\./, ''))}</p></details>
+    ${n.g.h ? '' : `<details><summary>Show the Lean name</summary><p style="font:12.5px var(--mono);margin:8px 0">${esc(n.name.replace(/^SMatrix\./, ''))}</p></details>`}
     <p class="src" style="margin-top:14px">The words are the line written above each statement in the Lean file.</p></div>`;
   panel.querySelector('.back').onclick = showHeadline;
 }

@@ -6,6 +6,7 @@ const AREA_GROUP = {
   Tube: ['Analyticity', 'var(--a4)'], EdgeOfWedge: ['Analyticity', 'var(--a4)'], Causal: ['Analyticity', 'var(--a4)'], Analyticity: ['Analyticity', 'var(--a4)'],
   OneParticle: ['One particle', 'var(--a5)'], Scattering: ['Scattering', 'var(--a6)'],
   MomentumAnalyticity: ['Momentum-space analyticity', 'var(--a7)'],
+  FluxTube: ['Flux tube S-matrix', 'var(--a3)'],
   Strip: ['Second line (from hypotheses)', 'var(--hyp)'], StripDist: ['Second line (from hypotheses)', 'var(--hyp)'], Conditional: ['Second line (from hypotheses)', 'var(--hyp)'],
 };
 const areaColor = a => (AREA_GROUP[a] || ['', 'var(--muted)'])[1];
@@ -60,7 +61,7 @@ const LOGO = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-
     const inMap = /\/map\//.test(location.pathname), cfg = window.SITE || {};
     const home = cfg.home ?? (inMap ? '../' : 'home.html'), lean = cfg.lean ?? (inMap ? '../lean/' : 'lean.html');
     const mb = cfg.mapBase ?? '', first = mb + (cfg.first ?? (inMap ? 'index.html' : 'ladders.html'));
-    const tabs = cfg.tabs ?? [[lean, 'The project'], [first, 'Two ladders'], [mb + 'constellation.html', 'Constellation'], [mb + 'tree.html', 'What a theorem rests on']];
+    const tabs = cfg.tabs ?? [[lean, 'The project'], [first, 'Ladders'], [mb + 'constellation.html', 'Constellation'], [mb + 'tree.html', 'What a theorem rests on']];
     const norm = u => { const x = new URL(u, location.href); return x.origin === location.origin && !u.startsWith('#') ? x.pathname.replace(/index\.html$/, '') : null; };
     const bar = document.createElement('div'); bar.className = 'topbar';
     bar.innerHTML = `<a class="brand" href="${home}">${LOGO}<span>The S-matrix Bootstrap</span></a>` +
@@ -79,7 +80,7 @@ const LOGO = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-
 // ---- rungs shared by the views ----
 const RUNG_NAME = { A1: 'Space-time', A2: 'The axioms', A3: 'Models', A4: 'Wightman functions', A5: 'Analyticity, PCT',
   A6: 'One particle', A7: 'Haag–Ruelle scattering', A8: 'S(θ) in 1+1', A9: 'Momentum-space analyticity',
-  B1: 'The strip', B2: 'Distributions', B3: 'Second sheet', B4: 'Two sheets', B5: 'Elastic classification', B6: 'Thresholds', B10: 'N thresholds' };
+  F1: 'Wedge-local theories', F2: 'Asymptotic fields', F3: 'Two waves', F4: 'Hardy space', F5: 'Wedge operators', F6: 'Chiral current', F7: 'Flux-tube bound', B1: 'The strip', B2: 'Distributions', B3: 'Second sheet', B4: 'Two sheets', B5: 'Elastic classification', B6: 'Thresholds', B10: 'N thresholds' };
 function rungOfFile(m, v) {
   if (v && v.rung) return v.rung;
   const f = m.split('.').pop();
