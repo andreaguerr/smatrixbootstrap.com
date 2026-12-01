@@ -14,7 +14,7 @@ const short = n => n.replace(/^SMatrix\./, '');
 function stampText() {
   const m = D.meta;
   return `Data read from the Lean sources at ${m.generated}; Lean's reference index from the build of ${m.indexSnapshot}. ` +
-    `${fmt(m.files)} files · ${fmt(m.lines)} lines · ${fmt(m.theorems)} theorems · ${m.inRootFiles} files in the lab's main build · ` +
+    `The whole library: ${fmt(m.files)} files · ${fmt(m.lines)} lines · ${fmt(m.theorems)} theorems · ${fmt(m.inRootFiles)} files in the lab's main build, ${fmt(m.mapInRootFiles ?? m.inRootFiles)} of them placed on the ladders so far · ` +
     `${m.sorryFiles} file with an open step (sorry) · ${m.axiomDecls ? m.axiomDecls + ' axiom declarations' : 'no axiom declarations'}.`;
 }
 
