@@ -1,12 +1,12 @@
 // Shared helpers for the three views of the map, and the shared top bar.
 const D = window.MAP_DATA;
 const AREA_GROUP = {
-  Axioms: ['Axioms', 'var(--a1)'], FreeField: ['Models', 'var(--a2)'], WickField: ['Models', 'var(--a2)'],
-  WightmanFunctions: ['Wightman functions', 'var(--a3)'],
-  Tube: ['Analyticity', 'var(--a4)'], EdgeOfWedge: ['Analyticity', 'var(--a4)'], Causal: ['Analyticity', 'var(--a4)'], Analyticity: ['Analyticity', 'var(--a4)'],
-  OneParticle: ['One particle', 'var(--a5)'], Scattering: ['Scattering', 'var(--a6)'],
-  MomentumAnalyticity: ['Momentum-space analyticity', 'var(--a7)'],
-  FluxTube: ['Flux tube S-matrix', 'var(--a3)'],
+  Axioms: ['Axioms', 'var(--c1)'], FreeField: ['Models', 'var(--c2)'], WickField: ['Models', 'var(--c2)'],
+  WightmanFunctions: ['Wightman functions', 'var(--c3)'],
+  Tube: ['Analyticity', 'var(--c4)'], EdgeOfWedge: ['Analyticity', 'var(--c4)'], Causal: ['Analyticity', 'var(--c4)'], Analyticity: ['Analyticity', 'var(--c4)'],
+  OneParticle: ['One particle', 'var(--c5)'], Scattering: ['Scattering', 'var(--c6)'],
+  MomentumAnalyticity: ['Momentum-space analyticity', 'var(--c7)'],
+  FluxTube: ['Flux tube S-matrix', 'var(--c8)'],
   Strip: ['Second line (from hypotheses)', 'var(--hyp)'], StripDist: ['Second line (from hypotheses)', 'var(--hyp)'], Conditional: ['Second line (from hypotheses)', 'var(--hyp)'],
 };
 const areaColor = a => (AREA_GROUP[a] || ['', 'var(--muted)'])[1];
