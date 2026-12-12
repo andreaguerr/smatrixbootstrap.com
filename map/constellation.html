@@ -37,7 +37,7 @@ const W = stage.clientWidth || 1000, H = (svg.node().clientHeight || 760);
 svg.attr('viewBox', [0, 0, W, H]);
 const groups = [...new Set(Object.values(AREA_GROUP).map(g => g[0]))];
 document.getElementById('legend').innerHTML = groups.map(g => `<span><i style="background:${Object.values(AREA_GROUP).find(x => x[0] === g)[1]};border-radius:50%"></i>${g}</span>`).join('') +
-  '<span>○ dashed: being written, not yet reviewed</span><span style="color:var(--open)">● red ring: an open step (sorry)</span>';
+  '<span>○ dashed: not yet in the main build</span><span style="color:var(--open)">● red ring: an open step (sorry)</span>';
 const NMOD = Object.keys(D.modules).length, SHRINK = Math.min(1, Math.sqrt(320 / NMOD) * 1.15);
 const nodes = Object.entries(D.modules).map(([id, v]) => ({ id, ...v, r: (2.5 + Math.sqrt(v.lines) / 7) * SHRINK }));
 const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
@@ -83,7 +83,7 @@ const tip = document.getElementById('tip');
 node.on('mousemove', (e, d) => {
   tip.style.display = 'block'; const r = stage.getBoundingClientRect();
   tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px';
-  tip.innerHTML = `<b>${esc(d.title || 'A file of the library')}</b><br>${fmt(d.lines)} lines · ${d.theorems} theorems<br>${d.sorry ? '<span style="color:var(--open)">contains an open step</span>' : d.inRoot ? "in the lab's main build" : 'being written, not yet reviewed'}`;
+  tip.innerHTML = `<b>${esc(d.title || 'A file of the library')}</b><br>${fmt(d.lines)} lines · ${d.theorems} theorems<br>${d.sorry ? '<span style="color:var(--open)">contains an open step</span>' : d.inRoot ? "in the lab's main build" : 'not yet in the main build'}`;
 }).on('mouseleave', () => tip.style.display = 'none');
 star.append('title').text(d => d.h.title);
 

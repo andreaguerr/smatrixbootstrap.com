@@ -7,6 +7,7 @@ const AREA_GROUP = {
   OneParticle: ['One particle', 'var(--c5)'], Scattering: ['Scattering', 'var(--c6)'],
   MomentumAnalyticity: ['Momentum-space analyticity', 'var(--c7)'],
   FluxTube: ['Flux tube S-matrix', 'var(--c8)'],
+  Regge: ['Regge theory', 'var(--c9)'],
   Strip: ['Second line (from hypotheses)', 'var(--hyp)'], StripDist: ['Second line (from hypotheses)', 'var(--hyp)'], Conditional: ['Second line (from hypotheses)', 'var(--hyp)'],
 };
 const areaColor = a => (AREA_GROUP[a] || ['', 'var(--muted)'])[1];
@@ -26,7 +27,7 @@ function chipsFor(h) {
   if (h.reviewed) c.push('<span class="chip ok">statement reviewed against the written one</span>');
   else c.push('<span class="chip muted">no statement review found</span>');
   if (h.inRoot) c.push('<span class="chip ok">in the lab\'s main build</span>');
-  else c.push('<span class="chip muted">being written, not yet in the main build</span>');
+  else c.push('<span class="chip muted">' + (h.ladder === 'J' ? 'not yet in the main build' : 'being written, not yet in the main build') + '</span>');
   if (h.ladder === 'B') c.push('<span class="chip hyp">from stated hypotheses (second line)</span>');
   if (h.ladder === 'A') c.push('<span class="chip ok">from the axioms</span>');
   if (h.ladder === 'bridge') c.push('<span class="chip bridge">bridge between the two lines</span>');

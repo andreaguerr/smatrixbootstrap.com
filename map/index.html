@@ -24,29 +24,29 @@
 <body>
 <header>
   <h1>Ladders to the S-matrix</h1>
-  <div class="sub">The project as three climbs. Click a rung, a flag or the bridge.</div>
+  <div class="sub">The project as four climbs. Click a rung, a flag or the bridge.</div>
   <nav class="sketches"><a href="../">← smatrixbootstrap.com</a><a class="on" href="index.html">Two ladders</a><a href="constellation.html">Constellation</a><a href="tree.html">What a theorem rests on</a></nav>
 </header>
 <div class="legend">
-  <span><i style="background:var(--done)"></i>done (no gap, reviewed, in the main build)</span><span><i style="background:#6fae8f"></i>built, review pending</span><span><i style="background:var(--part)"></i>in progress</span><span><i style="background:var(--todo)"></i>not started</span>
+  <span><i style="background:var(--done)"></i>done (no gap, reviewed, in the main build)</span><span><i style="background:#4b93a8"></i>reviewed, not yet in the main build</span><span><i style="background:#6fae8f"></i>built, review pending</span><span><i style="background:var(--part)"></i>in progress</span><span><i style="background:var(--todo)"></i>not started</span>
   <span>⚑ a headline theorem</span><span style="color:var(--bridge)">▬ the bridge: a theorem joining the two ladders</span>
   <span class="stamp" id="stamp"></span>
 </div>
 <main>
-  <div id="stage"><svg id="svg" viewBox="-25 0 1550 870" style="width:100%;height:auto;max-height:calc(100vh - 150px);display:block;margin:auto"></svg></div>
+  <div id="stage"><svg id="svg" viewBox="-25 0 2010 870" style="width:100%;height:auto;max-height:calc(100vh - 150px);display:block;margin:auto"></svg></div>
   <aside id="panel"></aside>
 </main>
 <script>
 const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('svg'), panel = document.getElementById('panel');
-document.getElementById('stamp').textContent = 'Status and sentences checked by the lab, 28–29 November.';
+document.getElementById('stamp').textContent = 'Status and sentences checked by the lab, 28–29 November; the Regge ladder, 10 December.';
 function el(tag, attrs, parent, text) {
   const e = document.createElementNS(NS, tag);
   for (const k in attrs) e.setAttribute(k, attrs[k]);
   if (text != null) e.textContent = text;
   (parent || svg).appendChild(e); return e;
 }
-const FILL = { done: 'var(--done)', built: '#6fae8f', part: 'var(--part)', todo: 'var(--todo)' };
-const WORD = { done: 'done: in Lean with no gap, independently reviewed, in the main build', built: 'in the main build, but not yet independently reviewed', part: 'in progress: part of the rung is done', todo: 'not started' };
+const FILL = { done: 'var(--done)', rev: '#4b93a8', built: '#6fae8f', part: 'var(--part)', todo: 'var(--todo)' };
+const WORD = { done: 'done: in Lean with no gap, independently reviewed, in the main build', rev: 'written, built and reviewed; not yet in the main build', built: 'in the main build, but not yet independently reviewed', part: 'in progress: part of the rung is done', todo: 'not started' };
 
 // ---- the rungs, with what each says in plain words (checked by the lab, 28 November) ----
 const A = D.ladders.A.rungs, B = D.ladders.B.rungs;
@@ -72,7 +72,7 @@ const WORDS = {
   B10: 'Several production thresholds at once, each with an absorption F<sub>j</sub> that is a single-valued function: every sheet is S times a product of integer powers of the F<sub>j</sub>, and the turns around different thresholds commute.',
   B11: 'Absorptions that are not single-valued, and the global picture of all sheets. Done so far, for two thresholds: the turns, the criterion for them to commute, and an explicit amplitude where they do not. The general case and the global picture are not started in Lean.',
   B12: 'All production cuts at once, with the absorptions as inputs. Done so far: at one cut where S is not zero, S continues through it exactly when an absorption exists there (a function meromorphic on both sides of the cut, analytic on it, and equal to |S|² on it), and the absorption is then unique; along any sequence of crossings of such cuts, S continues exactly when a recursion built from the absorptions alone is defined, and a continuation is then a·S if it ends above the real line and b/S* if it ends below, with a and b given by the recursion (S*(θ) = conj S(θ̄)). Goal: the general picture of all sheets.',
-  B13: 'The same programme in 3+1 dimensions: on hold.',
+  B13: "Goal: the same programme in 3+1 dimensions. The angular part at one fixed energy, Regge theory, has its own ladder.",
   F1: "A wedge-local theory in 1+1 dimensions is: a Hilbert space; the translations, given as two commuting, strongly continuous one-parameter unitary groups, one for each light ray; one algebra R of bounded operators (a von Neumann algebra), the observables of the right wedge x¹ ≥ |x⁰|, which the translations by the vectors of this wedge map into itself; and a vacuum, a unit vector invariant under the translations, unique up to a factor, and cyclic for R and for its commutant, which stands for the left wedge. No field, no observable of a bounded region and no boost is assumed; positive energy is a separate condition, not part of the definition, and none of the statements below assumes it. Proved in Lean: the commutant, taken with the two light-ray groups exchanged (a reflection of space), is again such a theory; the right-moving waves (the vectors that the translations along one light ray leave unchanged) and the left-moving waves form two closed subspaces, and the product of the projections on them is the projection on the vacuum. The only theory constructed at this rung consists of the vacuum alone.",
   F2: "In every wedge-local theory (positive energy is not used): translate an observable F of the wedge algebra along a light ray and average over a window of times centred at T whose width grows like |T|^ε, 0 < ε < 1. For one light ray as T → +∞, and for the other as T → −∞, the averages converge strongly to an operator Φ(F) of the same algebra, the asymptotic field. It does not depend on the window or on ε, satisfies ‖Φ(F)‖ ≤ ‖F‖ and Φ(F*) = Φ(F)*, and applied to the vacuum it gives the right-moving (or the left-moving) part of FΩ. The same holds on the commutant with the two time directions exchanged: four limits in all. The proof rests on a mean ergodic theorem for averages of this kind, also proved in Lean.",
   F3: "In every wedge-local theory, a right-moving wave ξ and a left-moving wave η have an outgoing product ξ ×out η and an incoming product ξ ×in η; each is bilinear and continuous, satisfies ⟨ξ₁ × η₁, ξ₂ × η₂⟩ = ⟨ξ₁, ξ₂⟩⟨η₁, η₂⟩, and is fixed by its values on the waves that the asymptotic fields create from the vacuum. The scattering operator S is the only isometry from the closed span of the outgoing products onto the closed span of the incoming products with S(ξ ×out η) = ξ ×in η; it commutes with the translations, and ⟨ξ′ ×out η′, ξ ×in η⟩ is its matrix element between the outgoing products ξ′ ×out η′ and ξ ×out η. Asymptotic completeness (both spans are the whole space) is a definition: it does not follow from the axioms (Lean has a wedge-local theory without it) and is proved only for particular models. The two products coincide, and then S = 1, exactly when every observable A of the wedge for which AΩ is a right-moving wave commutes with every observable B of the wedge for which BΩ is a left-moving wave; this holds when the wedge algebra is abelian. A toy model in Lean, on the space ℓ²(ℤ²), has waves, is complete and has S = 1, but has no positive energy. A twisted version of this toy model, at rung F8, has S ≠ 1.",
@@ -82,6 +82,17 @@ const WORDS = {
   F7: "Complex analysis only; no field theory enters. Let S(s) be analytic in the upper half-plane Im s > 0 with |S(s)| ≤ 1 there, and let S(iy) = exp(−y/4 + γ₃y³) + o(y³) as y → 0⁺ with γ₃ real (formally this is S = e<sup>2iδ</sup>, 2δ = s/4 + γ₃s³ + …, at s = iy; that this is the low-energy form for a flux tube with one transverse direction, in units of the string length, is taken from the flux-tube literature and is not a Lean statement). Then γ₃ ≥ −1/768, and γ₃ = −1/768 if and only if S(s) = (8i − s)/(8i + s) for Im s > 0. More generally S(iy) = exp(−ay − iα₂y² + by³) + o(y³) with a > 0 and α₂, b real gives b ≥ α₂²/a − a³/12, with equality for exactly one function. Assumed, not derived: analyticity and the bound |S| ≤ 1 in the whole half-plane (modulus one at real s alone does not give it: exp(i(s/4 − s³)) has modulus one on the real axis, γ₃ = −1, and is not bounded by 1 above it; this is a Lean statement); the expansion on the imaginary axis; that the S-matrix of a flux tube is such a function. Not used: crossing, the real axis, higher orders. The same bound holds for the function ϕ(p) of an operator of rung F5 of norm at most 1, when ϕ has this expansion at p = iy, and exactly one such operator attains it; no relation between p and s is fixed in Lean.",
   F8: "Done so far: a general construction, and one model without positive energy. Twisting: let a complete wedge-local theory have scattering operator 1, and let U be a unitary operator that commutes with the translations, leaves every right-moving and every left-moving wave unchanged, and satisfies two commutation conditions with the observables that create waves (U A′ U* commutes with A, for A of the wedge and A′ of the opposite wedge that both create right-moving waves; U B U* commutes with B′, for B of the wedge and B′ of the opposite wedge that both create left-moving waves). Then the observables of the wedge that create right-moving waves, together with the operators U B U*, B an observable of the wedge that creates left-moving waves, generate the wedge algebra of a complete wedge-local theory with the same translations and vacuum, whose scattering operator is U; its outgoing and incoming products coincide exactly when U = 1. A model: on the toy model on ℓ²(ℤ²), for every real κ there is such a U; the twisted theory is complete, has waves, and its scattering operator multiplies the outgoing product of the basis waves e(a, 0) and e(0, b) by exp(iκab). So S ≠ 1 unless κ is a multiple of 2π, and at κ = π/2, a = b = 1 the amplitude between outgoing and incoming states is i, not −i: the statement tells S from its inverse. These theories have no positive energy (Lean shows they do not). Goal: a model with positive energy whose scattering operator is not 1.",
   F9: "Goal: analyticity of the scattering operator of two waves, from the axioms.",
+  J1: "For a function f continuous on a closed rectangle and holomorphic inside it: Cauchy's formula ∮ f(ζ)/(ζ − p) dζ = 2πi f(p) at every interior point p; and, for a rectangle that crosses the real axis with its vertical sides at non-integer positions, ∮ f(J)/sin(πJ) dJ = 2i Σ (−1)ⁿ f(n), the sum over the integers n inside.",
+  J2: "The Legendre function of the second kind, Q<sub>ν</sub>(z) = 2<sup>−ν−1</sup> ∫₋₁¹ (1 − t²)<sup>ν</sup> (z − t)<sup>−ν−1</sup> dt for Re ν &gt; −1, is holomorphic in ν, and separately in z off the half-line (−∞, 1]. At an integer degree n it equals Neumann's integral ½ ∫₋₁¹ P<sub>n</sub>(t)/(z − t) dt for every z off [−1, 1]; for Re z &gt; 1 it obeys explicit bounds, and x<sup>ν+1</sup> Q<sub>ν</sub>(x) tends to 2<sup>ν</sup> B(ν+1, ν+1) as x → +∞.",
+  J3: "A function continuous on a closed half-plane Re w ≥ n₀ − ½ and holomorphic inside, of exponential type there, bounded by D e<sup>c|Im w|</sup> with c &lt; π on the boundary line, and zero at every integer n ≥ n₀, is zero on the whole half-plane. A form with zeros only at the even integers, or only at the odd ones, holds with c &lt; π/2; so two such functions that agree at those integers are equal.",
+  J4: "No statement here is about a theory or its scattering amplitude: A is any function of one complex variable z (in physics, the cosine of the scattering angle at one fixed energy), holomorphic off the two real half-lines |z| ≥ a for some a &gt; 1, and, for every δ &gt; 0, bounded by C<sub>δ</sub> (1 + |z|)<sup>N</sup> wherever |Im z| ≥ δ or |Re z| ≤ a − δ. Its partial waves are f<sub>n</sub> = ½ ∫₋₁¹ P<sub>n</sub>(x) A(x) dx; the hypothesis is kept under sums, scalings and z ↦ −z, and three examples meet it: a pole exchange, a power law and the polynomial z². Goal: the same hypothesis derived from a dispersion relation at fixed energy.",
+  J5: "For A as on step 4 and every integer n &gt; N, the partial wave is f<sub>n</sub> = (2πi)⁻¹ [∫<sub>x &gt; a′</sub> (g(x + iδ) − g(x − iδ)) dx + i ∫<sub>−δ</sub><sup>δ</sup> g(a′ + iy) dy], with g(v) = Q<sub>n</sub>(v) (A(v) + (−1)ⁿ A(−v)), for every 1 &lt; a′ &lt; a and every δ &gt; 0: the formula in contour form, around the half-line [a′, ∞), which contains the cut, before the two lines are pressed onto it.",
+  J6: "For the Legendre polynomials P<sub>n</sub>: Bonnet's recursion, Legendre's equation and |P<sub>n</sub>(x)| ≤ 1 for real x in [−1, 1]; the recursion of Neumann's Q<sub>n</sub> and the Christoffel–Darboux formula; and Heine's expansion 1/(ζ − x) = Σ (2n+1) P<sub>n</sub>(x) Q<sub>n</sub>(ζ) for real x in [−1, 1] and complex ζ with |Re ζ| &gt; 1 or |Im ζ| &gt; ½, with a remainder that tends to zero geometrically. Goal: the Legendre series A(x) = Σ (2n+1) f<sub>n</sub> P<sub>n</sub>(x) on [−1, 1] for every A as on step 4, with geometric bounds on f<sub>n</sub>; orthogonality; the generating function.",
+  J7: "Goal: for A as on step 4, continue the partial waves f<sub>n</sub> from the integers n &gt; N to functions f(J) holomorphic for Re J &gt; N, one from the even and one from the odd n, by the formula of step 5 with Q<sub>J</sub> in place of Q<sub>n</sub>; with their bounds, and their uniqueness by Carlson's theorem.",
+  J8: "Goal: if |1 + iκ f<sub>n</sub>| = 1 at every even n &gt; N (unitarity at one energy), then S(J) = 1 + iκ f(J) satisfies S(J) · conj S(J̄) = 1 for Re J &gt; N; and the bound on f(J) that follows (Gribov's theorem).",
+  J9: "Goal: the continued partial waves as functions of the energy as well, and their second sheet.",
+  J10: "Goal: the Legendre functions P<sub>J</sub> of complex degree, the transform of a sum over integers into an integral over complex J, and the resulting representation of A(z) for z in (−1, 1).",
+  J11: "Goal: the behaviour of A(z) at large z from the poles of f(J) in J, first along the imaginary axis.",
 };
 const rungs = {};
 A.forEach(([n, t, st], i) => rungs['A' + n] = { key: 'A' + n, side: 'A', num: n, title: t, st, row: i + 1 });
@@ -92,6 +103,9 @@ SUB.forEach(([k, t], i) => rungs[k] = { key: k, side: 'B', num: '', title: t, st
 B.slice(1).forEach(([n, t, st], i) => rungs['B' + n] = { key: 'B' + n, side: 'B', num: n, title: t, st, row: SUB.length + 1 + i });
 const F = D.ladders.F ? D.ladders.F.rungs : [];
 F.forEach(([n, t, st], i) => rungs['F' + n] = { key: 'F' + n, side: 'F', num: n, title: t, st, row: i + 1 });
+const RG = D.ladders.J ? D.ladders.J.rungs : [];
+RG.forEach(([n, t, st], i) => rungs['J' + n] = { key: 'J' + n, side: 'J', num: n, title: t, st, row: i + 1 });
+const LADDER_NAME = { A: 'From the axioms', B: 'From an analyticity domain', F: 'Flux tube S-matrix', J: 'Regge theory from analyticity' };
 
 // which Lean files belong to which rung (by folder, and by file for the shared folders)
 const R8 = ['TwoBody', 'Multiplier', 'Reduction', 'SFunction', 'Elastic', 'Bridge', 'ForwardForm', 'ForwardFormTranslation'];
@@ -133,30 +147,35 @@ const FLAG = { 'SMatrix.FreeField.exists_isWightman_one': ['A3', 'the axioms hav
   'SMatrix.ChiralScattering.chiralTriple_complete_trivialScattering_positiveEnergy_hasWaves_not_comm': ['F6', 'free chiral current'],
   'SMatrix.LegFullStripHeadline.exists_differentiableOn_strip_cutoffCurrentVector': ['A9', 'analytic in a strip'],
   'SMatrix.NParticleStates.exists_tendsto_scatApproxN_of_hasResidue': ['A7', 'n-particle states'],
-  'SMatrix.WedgeTwistTorus.coe_scatteringIso_twistedTorus': ['F8', 'a model with S ≠ 1'] };
+  'SMatrix.WedgeTwistTorus.coe_scatteringIso_twistedTorus': ['F8', 'a model with S ≠ 1'],
+  'SMatrix.Regge.Carlson.carlson_eqOn_zero': ['J3', "Carlson's theorem"],
+  'SMatrix.Regge.Legendre.hasSum_legendreP_mul_neumannQ': ['J6', "Heine's expansion"] };
 const headOf = n => D.headlines.find(h => h.name === n);
 const CHECKED5 = ['A3', 'A7', 'B12', 'F3', 'F8'];
+const CHECKED10 = ['B13'].concat(Object.keys(rungs).filter(k => k[0] === 'J'));
 
 // ---- geometry ----
-const ROW = 56, Y0 = 760, H = 44, W = 250, XA = 200, XB = 610, XF = 1085;
+const ROW = 56, Y0 = 760, H = 44, W = 250, XA = 200, XB = 610, XF = 1085, XJ = 1550;
 const yOf = r => Y0 - (r.row - 1) * ROW;
-const xOf = r => r.side === 'A' ? XA : (r.side === 'F' ? XF : XB);
+const xOf = r => ({ A: XA, B: XB, F: XF, J: XJ })[r.side];
 
 // mountains: two peaks with a soft gradient and snow
 const defs = el('defs', {});
 const lg = el('linearGradient', { id: 'mt', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
 el('stop', { offset: '0', 'stop-color': 'var(--muted)', 'stop-opacity': .38 }, lg);
 el('stop', { offset: '1', 'stop-color': 'var(--muted)', 'stop-opacity': .05 }, lg);
-el('path', { d: 'M20 850 L140 470 L325 40 L480 330 L550 290 L735 130 L940 520 L1060 640 L1210 260 L1420 640 L1500 850 Z', fill: 'url(#mt)' });
+el('path', { d: 'M20 850 L140 470 L325 40 L480 330 L550 290 L735 130 L940 520 L1060 640 L1210 260 L1395 600 L1470 540 L1675 80 L1900 560 L1975 850 Z', fill: 'url(#mt)' });
 el('path', { d: 'M1210 260 L1245 330 L1225 320 L1210 334 L1195 318 L1177 324 Z', fill: 'var(--panel)', opacity: .9 });
 el('text', { x: 1210, y: 248, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'the flux-tube S-matrix');
 el('path', { d: 'M325 40 L364 124 L342 112 L325 128 L306 108 L288 120 Z', fill: 'var(--panel)', opacity: .9 });
 el('path', { d: 'M735 130 L775 218 L751 206 L735 222 L719 204 L699 210 Z', fill: 'var(--panel)', opacity: .9 });
+el('path', { d: 'M1675 80 L1714 164 L1692 152 L1675 168 L1656 148 L1638 160 Z', fill: 'var(--panel)', opacity: .9 });
+el('text', { x: 1675, y: 68, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'Regge theory in 3+1');
 el('text', { x: 325, y: 28, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'the S-matrix from the axioms');
 el('text', { x: 735, y: 118, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--muted)' }, null, 'maximal analyticity');
 
 // ladder rails and titles
-[['A', XA, 12], ['B', XB, SUB.length + B.length - 1]].concat(F.length ? [['F', XF, F.length]] : []).forEach(([s, x, n]) => {
+[['A', XA, 12], ['B', XB, SUB.length + B.length - 1]].concat(F.length ? [['F', XF, F.length]] : []).concat(RG.length ? [['J', XJ, RG.length]] : []).forEach(([s, x, n]) => {
   const top = Y0 - (n - 1) * ROW - 14;
   el('line', { x1: x - 7, y1: Y0 + H + 10, x2: x - 7, y2: top, stroke: 'var(--muted)', 'stroke-width': 4, 'stroke-linecap': 'round' });
   el('line', { x1: x + W + 7, y1: Y0 + H + 10, x2: x + W + 7, y2: top, stroke: 'var(--muted)', 'stroke-width': 4, 'stroke-linecap': 'round' });
@@ -171,7 +190,7 @@ Object.values(rungs).forEach(r => {
   const tcol = r.st === 'todo' ? 'var(--ink)' : '#fff';
   const fo = el('foreignObject', { x: x + 8, y: y + 4, width: W - 14, height: H - 6 }, g);
   fo.innerHTML = `<div xmlns="http://www.w3.org/1999/xhtml" style="font:12.5px/1.25 var(--sans);color:${tcol}"><b style="display:inline-block;min-width:22px">${r.num}</b>${r.title}</div>`;
-  const fr = r.files.filter(([, v]) => v.inRoot);
+  const fr = r.side === 'J' ? r.files : r.files.filter(([, v]) => v.inRoot);  // the Regge ladder: no file is in the main build yet
   if (fr.length) el('text', { x: x + W - 8, y: y + H - 6, 'text-anchor': 'end', 'font-size': 10.5, style: `fill:${tcol};opacity:.85` }, g,
     `${fr.length} file${fr.length > 1 ? 's' : ''} · ${fmt(fr.reduce((t, [, v]) => t + v.theorems, 0))} theorems`);
   g.addEventListener('click', () => showRung(r, g));
@@ -186,7 +205,7 @@ Object.values(rungs).forEach(r => {
 Object.entries(FLAG).forEach(([name, [k, label]]) => {
   const r = rungs[k], h = headOf(name); if (!h) return;
   const left = r.side === 'A', y = yOf(r) + H / 2;
-  const x0 = left ? XA - 7 : (r.side === 'F' ? XF + W + 7 : XB + W + 54);
+  const x0 = left ? XA - 7 : (r.side === 'F' ? XF + W + 7 : (r.side === 'J' ? XJ + W + 7 : XB + W + 54));
   const w = 16 + label.length * 7.2, xt = left ? x0 - 18 - w : x0 + 18;
   const g = el('g', { class: 'flag' });
   el('line', { x1: x0, y1: y, x2: left ? xt + w : xt, y2: y, stroke: 'var(--hyp)', 'stroke-width': 2 }, g);
@@ -223,23 +242,24 @@ function showRung(r, g) {
   const th = files.reduce((t, [, v]) => t + v.theorems, 0), inRoot = files.filter(([, v]) => v.inRoot).length;
   const flags = Object.entries(FLAG).filter(([, [k]]) => k === r.key).map(([n]) => headOf(n)).filter(Boolean);
   if (r.key === 'A8' || r.key === 'B5') flags.push(headOf('SMatrix.Scattering.unitarityBoundOn_of_isBoundaryAmplitude'));
-  panel.innerHTML = `<p class="kicker">${r.side === 'A' ? 'From the axioms' : (r.side === 'F' ? 'Flux tube S-matrix' : 'From an analyticity domain')} · rung ${r.num || '1–9'}</p>
+  panel.innerHTML = `<p class="kicker">${LADDER_NAME[r.side]} · rung ${r.num || '1–9'}</p>
     <h2>${r.title}</h2>
     <p class="words">${WORDS[r.key] || ''}</p>
     <div class="chips"><span class="chip ${r.st === 'done' ? 'ok' : 'muted'}">${WORD[r.st]}</span></div>
     ${NOTE[r.key] ? `<p class="src">${NOTE[r.key]}</p>` : ''}
     ${flags.length ? '<p class="src" style="margin-top:12px">Theorems on this rung:</p>' + flags.map(h => `<button class="thm-link" data-n="${h.name}">⚑ ${esc(h.title)}</button>`).join('') : ''}
-    <p class="lean-stats">${inRoot ? `In the lab's main build: <b>${inRoot}</b> files, <b>${fmt(files.filter(([, v]) => v.inRoot).reduce((t, [, v]) => t + v.theorems, 0))}</b> theorems.` : 'Nothing in the main build yet.'}${files.length > inRoot ? ` Being written, not yet reviewed: ${files.length - inRoot} more file${files.length - inRoot > 1 ? 's' : ''}.` : ''}</p>
+    <p class="lean-stats">${r.side === 'J' ? (files.length ? `Not yet in the lab's main build: <b>${files.length}</b> file${files.length > 1 ? 's' : ''}, <b>${fmt(th)}</b> theorems.` : 'No file yet.') : (inRoot ? `In the lab's main build: <b>${inRoot}</b> files, <b>${fmt(files.filter(([, v]) => v.inRoot).reduce((t, [, v]) => t + v.theorems, 0))}</b> theorems.` : 'Nothing in the main build yet.')}${r.side !== 'J' && files.length > inRoot ? ` Being written, not yet reviewed: ${files.length - inRoot} more file${files.length - inRoot > 1 ? 's' : ''}.` : ''}</p>
     ${files.length ? `<details><summary>What the files are about</summary><div class="files">` + files.filter(([, v]) => v.title).map(([m, v]) =>
       `<div><span style="color:${v.sorry ? 'var(--open)' : v.inRoot ? 'var(--done)' : 'var(--muted)'}">${v.inRoot && !v.sorry ? '●' : '○'}</span> ${esc(v.title)} <span class="src">· ${v.theorems} theorems${v.sorry ? ' · an open step' : ''}</span></div>`).join('') +
-      `<p class="src">● in the lab's main build · ○ being written, not yet reviewed · red: has an open step.</p></div></details>` : ''}
-    <p class="src" style="margin-top:16px">Words and status checked by the lab against the Lean statements, ${CHECKED5.includes(r.key) ? '5 December' : '28 November'}.</p>`;
+      `<p class="src">${r.side === 'J' ? '○ not yet in the lab\'s main build.' : '● in the lab\'s main build · ○ being written, not yet reviewed · red: has an open step.'}</p></div></details>` : ''}
+    <p class="src" style="margin-top:16px">Words and status checked by the lab against the Lean statements, ${CHECKED10.includes(r.key) ? '10 December' : CHECKED5.includes(r.key) ? '5 December' : '28 November'}.</p>`;
   panel.querySelectorAll('.thm-link').forEach(b => b.onclick = () => renderHeadline(panel, headOf(b.dataset.n)));
 }
-function intro() { select(null); panel.innerHTML = `<p class="kicker">How to read this</p><h2>Three climbs, one bridge</h2>
+function intro() { select(null); panel.innerHTML = `<p class="kicker">How to read this</p><h2>Four climbs, one bridge</h2>
 <p class="words">On the left, the lab climbs from the axioms of quantum field theory up to the S-matrix. On the right, it starts from an assumption: that the amplitude is analytic in the strip, crossing-symmetric, and unitary on the real line. Then it works out what follows.</p>
 <p>The red bridge is where the two climbs meet in Lean today. The bound |S| ≤ 1, proved on the left from the axioms, gives the right-hand ladder the unitarity it had only assumed. The bridge rests on one stated hypothesis: that a function continuous on an open set of real rapidities agrees there, almost everywhere, with the S of the theory.</p>
-<p>The third ladder, on the right, is the flux-tube S-matrix: massless scattering in 1+1 dimensions, from axioms of its own (wedge-local theories) up to a machine-checked bound on the first correction to the low-energy phase of a flux tube. No theorem joins it to the other two yet.</p>
+<p>The third ladder is the flux-tube S-matrix: massless scattering in 1+1 dimensions, from axioms of its own (wedge-local theories) up to a machine-checked bound on the first correction to the low-energy phase of a flux tube. No theorem joins it to the other two yet.</p>
+<p>The fourth ladder, on the right, is Regge theory. Like the second ladder, this one assumes analyticity instead of deriving it from the axioms, and climbs towards Regge theory: the continuation of partial waves to complex angular momentum. So far everything is at one fixed energy and about a single function of one complex variable, holomorphic off two real half-lines and bounded by a power, with its partial waves taken against Legendre polynomials, as in 3+1 dimensions; proved so far are the contour tools, Carlson’s theorem, the Froissart–Gribov formula at integer angular momentum and Heine’s expansion. Goal: the continuation in angular momentum, unitarity there, the Sommerfeld–Watson representation and Regge poles. It uses none of the second ladder’s results.</p>
 <p class="src">Click any rung for what it says and what is in Lean there. Flags are headline theorems.</p>
 <p class="stamp">${stampText()}</p>`; }
 intro();
