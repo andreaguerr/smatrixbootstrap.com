@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two ladders · The S-matrix Bootstrap</title>
+<title>Ladders · The S-matrix Bootstrap</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -25,11 +25,11 @@
 <header>
   <h1>Ladders to the S-matrix</h1>
   <div class="sub">The project as four climbs. Click a rung, a flag or the bridge.</div>
-  <nav class="sketches"><a href="../">← smatrixbootstrap.com</a><a class="on" href="index.html">Two ladders</a><a href="constellation.html">Constellation</a><a href="tree.html">What a theorem rests on</a></nav>
+  <nav class="sketches"><a href="../">← smatrixbootstrap.com</a><a class="on" href="index.html">Ladders</a><a href="constellation.html">Constellation</a><a href="tree.html">What a theorem rests on</a></nav>
 </header>
 <div class="legend">
   <span><i style="background:var(--done)"></i>done (no gap, reviewed, in the main build)</span><span><i style="background:#4b93a8"></i>reviewed, not yet in the main build</span><span><i style="background:#6fae8f"></i>built, review pending</span><span><i style="background:var(--part)"></i>in progress</span><span><i style="background:var(--todo)"></i>not started</span>
-  <span>⚑ a headline theorem</span><span style="color:var(--bridge)">▬ the bridge: a theorem joining the two ladders</span>
+  <span>⚑ a headline theorem</span><span style="color:var(--bridge)">▬ the bridge: a theorem joining the first two ladders</span>
   <span class="stamp" id="stamp"></span>
 </div>
 <main>
@@ -256,8 +256,8 @@ function showRung(r, g) {
   panel.querySelectorAll('.thm-link').forEach(b => b.onclick = () => renderHeadline(panel, headOf(b.dataset.n)));
 }
 function intro() { select(null); panel.innerHTML = `<p class="kicker">How to read this</p><h2>Four climbs, one bridge</h2>
-<p class="words">On the left, the lab climbs from the axioms of quantum field theory up to the S-matrix. On the right, it starts from an assumption: that the amplitude is analytic in the strip, crossing-symmetric, and unitary on the real line. Then it works out what follows.</p>
-<p>The red bridge is where the two climbs meet in Lean today. The bound |S| ≤ 1, proved on the left from the axioms, gives the right-hand ladder the unitarity it had only assumed. The bridge rests on one stated hypothesis: that a function continuous on an open set of real rapidities agrees there, almost everywhere, with the S of the theory.</p>
+<p class="words">On the first ladder, the lab climbs from the axioms of quantum field theory up to the S-matrix. On the second, it starts from an assumption: that the amplitude is analytic in the strip, crossing-symmetric, and unitary on the real line. Then it works out what follows.</p>
+<p>The red bridge is where these two climbs meet in Lean today. The bound |S| ≤ 1, proved on the first ladder from the axioms, gives the second ladder the unitarity it had only assumed. The bridge rests on one stated hypothesis: that a function continuous on an open set of real rapidities agrees there, almost everywhere, with the S of the theory.</p>
 <p>The third ladder is the flux-tube S-matrix: massless scattering in 1+1 dimensions, from axioms of its own (wedge-local theories) up to a machine-checked bound on the first correction to the low-energy phase of a flux tube. No theorem joins it to the other two yet.</p>
 <p>The fourth ladder, on the right, is Regge theory. Like the second ladder, this one assumes analyticity instead of deriving it from the axioms, and climbs towards Regge theory: the continuation of partial waves to complex angular momentum. So far everything is at one fixed energy and about a single function of one complex variable, holomorphic off two real half-lines and bounded by a power, with its partial waves taken against Legendre polynomials, as in 3+1 dimensions; proved so far are the contour tools, Carlson’s theorem, the Froissart–Gribov formula at integer angular momentum and Heine’s expansion. Goal: the continuation in angular momentum, unitarity there, the Sommerfeld–Watson representation and Regge poles. It uses none of the second ladder’s results.</p>
 <p class="src">Click any rung for what it says and what is in Lean there. Flags are headline theorems.</p>

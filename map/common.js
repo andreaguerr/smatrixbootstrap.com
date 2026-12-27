@@ -102,3 +102,35 @@ function rungOfFile(m, v) {
     case 'Conditional': return BY[f] || 'B6';
   }
 }
+
+// ---- a small picture of the ladders, drawn from the statuses in stats.js (front page and project page) ----
+function miniLadders(svg, o) {
+  const S = window.MAP_STATS; if (!S || !svg || !S.ladders) return;
+  o = Object.assign({ w: 300, h: 120, mx: 8, gap: 14, top: 8, bottom: 8, maxStep: 12.5, labels: false, bridge: 3 }, o || {});
+  const NS = 'http://www.w3.org/2000/svg';
+  const col = { done: 'var(--done)', rev: '#4b93a8', built: '#6fae8f', part: 'var(--part)', todo: 'var(--todo)' };
+  const mk = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+  const L = Object.entries(S.ladders), n = L.length;
+  // steps 1–9 of the second ladder are one entry in stats.js; the map draws them as six boxes
+  const tall = (k, i) => (k === 'B' && i === 0) ? 6 : 1;
+  const levels = L.map(([k, l]) => l.rungs.reduce((s, r, i) => s + tall(k, i), 0));
+  const cw = (o.w - 2 * o.mx - (n - 1) * o.gap) / n;
+  const step = Math.min((o.h - o.top - o.bottom) / Math.max(...levels, 1), o.maxStep), rh = step * 0.7, base = o.h - o.bottom;
+  const x0 = j => o.mx + j * (cw + o.gap), mid = lev => base - lev * step - rh / 2 - (step - rh);
+  L.forEach(([k, l], j) => {
+    const top = base - levels[j] * step - 4;
+    [x0(j), x0(j) + cw].forEach(x => mk('line', { x1: x, y1: base + 4, x2: x, y2: top, stroke: 'var(--muted)', 'stroke-opacity': .6, 'stroke-width': o.w > 400 ? 3 : 2.5, 'stroke-linecap': 'round' }));
+    let lev = 0;
+    l.rungs.forEach((r, i) => { const t = tall(k, i);
+      mk('rect', { x: x0(j) + 4, y: base - (lev + t) * step + (step - rh), width: cw - 8, height: t * step - (step - rh), rx: o.w > 400 ? 3 : 2, fill: col[r[2]] || col.todo });
+      lev += t; });
+    if (o.labels && l.title) {
+      const words = l.title.split(' '), lines = ['']; words.forEach(w => { if ((lines[lines.length - 1] + ' ' + w).trim().length > 18 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + w).trim(); });
+      lines.forEach((s, q) => mk('text', { x: x0(j) + cw / 2, y: base + 22 + q * 14, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: 'currentColor' }, s));
+    }
+  });
+  // the bridge: from step 8 of the first ladder to the classification, the fifth box of the second
+  const a = L.findIndex(([k]) => k === 'A'), b = L.findIndex(([k]) => k === 'B');
+  if (a >= 0 && b === a + 1) { const xa = x0(a) + cw, xb = x0(b), ya = mid(7), yb = mid(4);
+    mk('path', { d: `M${xa} ${ya} Q${(xa + xb) / 2} ${Math.max(ya, yb) + step * 0.9} ${xb} ${yb}`, fill: 'none', stroke: 'var(--bridge)', 'stroke-width': o.bridge, 'stroke-linecap': 'round' }); }
+}

@@ -165,15 +165,11 @@
     <div>
       <p class="eyebrow">Project 1 · Checked by a machine</p>
       <h3>The S-matrix bootstrap in Lean</h3>
-      <p>Do the assumptions of the bootstrap follow from the axioms of quantum field theory? Starting from the Wightman axioms in 1+1 dimensions, and in parallel from an assumed analyticity domain, each step is proved and checked by the Lean proof assistant.</p>
+      <p>Do the assumptions of the bootstrap follow from the axioms of quantum field theory? Four lines of work: from the Wightman axioms in 1+1 dimensions, from an assumed analyticity domain, the flux-tube S-matrix, and Regge theory from analyticity. Each step is proved and checked by the Lean proof assistant.</p>
       <div class="facts" id="facts"></div>
       <span class="go">Open the project and its map →</span>
     </div>
-    <svg viewBox="0 0 300 170" aria-hidden="true">
-      <g stroke="var(--muted)" stroke-opacity=".6" stroke-width="2.5"><line x1="70" y1="162" x2="70" y2="8"/><line x1="130" y1="162" x2="130" y2="8"/><line x1="170" y1="162" x2="170" y2="58"/><line x1="230" y1="162" x2="230" y2="58"/></g>
-      <g id="miniA"></g><g id="miniB"></g>
-      <path d="M130 66 Q150 118 170 106" fill="none" stroke="var(--bridge)" stroke-width="3"/>
-    </svg>
+    <svg viewBox="0 0 300 170" aria-hidden="true" id="mini-ladders"></svg>
   </a>
 
   <section class="open">
@@ -197,11 +193,9 @@
 <script>
   const S = window.MAP_STATS || { meta: {}, ladders: { A: { rungs: [] }, B: { rungs: [] } } };
   const f = n => (n || 0).toLocaleString('en-GB');
-  document.getElementById('facts').innerHTML = `<div><b>${f(S.meta.inRootFiles)}</b>Lean files in the main build</div><div><b>${f(S.meta.theorems)}</b>theorems and lemmas</div>`;
-  const NS = 'http://www.w3.org/2000/svg', col = { done: 'var(--done)', part: 'var(--part)', todo: 'var(--todo)' };
-  const put = (g, x, y, h, st) => { const r = document.createElementNS(NS, 'rect'); Object.entries({ x, y, width: 52, height: h, rx: 2, fill: col[st] }).forEach(([k, v]) => r.setAttribute(k, v)); document.getElementById(g).appendChild(r); };
-  S.ladders.A.rungs.forEach((r, i) => put('miniA', 74, 148 - i * 12.5, 9, r[2]));
-  S.ladders.B.rungs.forEach((r, i) => i === 0 ? put('miniB', 174, 110, 47, r[2]) : put('miniB', 174, 110 - i * 12.5, 9, r[2]));
+  document.getElementById('facts').innerHTML = `<div><b>${f(S.meta.files)}</b>Lean files</div><div><b>${f(S.meta.theorems)}</b>theorems and lemmas</div>`;
+  const NS = 'http://www.w3.org/2000/svg';
+  miniLadders(document.getElementById('mini-ladders'), { w: 300, h: 170, top: 10, bottom: 10 });
 
   // ---- the collision: particles fly in, meet at S, fly out; every third time more come out ----
   (function () {
