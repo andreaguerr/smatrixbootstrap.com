@@ -19,20 +19,20 @@
   .n .card { font: 13px/1.3 var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 7px; padding: 5px 9px; }
   .n:hover .card, .n.sel .card { border-color: var(--ink); border-left-color: var(--c); box-shadow: 0 2px 8px rgba(0,0,0,.08); }
   .n.root .card { font-size: 14.5px; font-weight: 600; border-width: 2px; border-left-width: 6px; }
-  .n.dup .card { opacity: .55; }
+  .n.dup .card { opacity: .55; } .card .bare { font: 12px/1.4 var(--mono); color: var(--muted); }
   .card .ln { font: 10.5px var(--sans); color: var(--muted); margin-top: 2px; }
   .card .more { float: right; font: 600 11px var(--sans); color: var(--c); margin-left: 8px; }
   .e { fill: none; stroke: var(--muted); stroke-opacity: .4; stroke-width: 1.3; }
   #panel .nodecard .words { font-size: 16px; }
 </style>
 </head>
-<body>
+<body class="view">
 <header>
   <h1>What a theorem rests on</h1>
   <div class="sub">Pick a theorem. Each card to its right is a statement it uses; click a card to open what that one uses, down to the axioms.</div>
   <nav class="sketches"><a href="../">← smatrixbootstrap.com</a><a href="index.html">Ladders</a><a href="constellation.html">Constellation</a><a class="on" href="tree.html">What a theorem rests on</a></nav>
 </header>
-<div id="bar"></div>
+<div id="bar" class="heads2"></div>
 <div class="legend" id="legend"></div>
 <main>
   <div id="stage"><svg id="svg"></svg></div>
@@ -41,16 +41,16 @@
 <script>
 const G = D.declGraph, panel = document.getElementById('panel'), bar = document.getElementById('bar');
 const groups = [...new Set(Object.values(AREA_GROUP).map(g => g[0]))];
-document.getElementById('legend').innerHTML = 'The colour on the left of a card says which part of the climb the statement comes from: ' +
+document.getElementById('legend').innerHTML = '<span>Where a statement comes from:</span>' +
   groups.map(g => `<span><i style="background:${Object.values(AREA_GROUP).find(x => x[0] === g)[1]}"></i>${g}</span>`).join('') +
   '<span>+N: it uses N more statements, click to open</span><span>faded: already shown above</span>';
-bar.innerHTML = 'Start from: ' + D.headlines.map((h, i) => `<button class="pill" data-i="${i}">${esc(h.title)}</button>`).join('');
+bar.innerHTML = headButtons('Start from');
 bar.querySelectorAll('button').forEach(b => b.onclick = () => start(D.headlines[+b.dataset.i]));
 const isThm = k => k === 'theorem' || k === 'lemma';
 const areaOf = name => (G[name]?.m || '').split('.')[1];
 const rungOfDecl = name => { const m = G[name]?.m; return m && D.modules[m] ? rungOfFile(m, D.modules[m]) : null; };
-const rungLabel = k => !k ? '' : (k[0] === 'A' ? `from the axioms, rung ${k.slice(1)}: ` : 'from an analyticity domain: ') + RUNG_NAME[k];
-let root, shown, current, selG = null;
+const rungLabel = rungFull;
+let root, shown, current, focus = null, selG = null;
 const sup = s => s.replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\^(\w)/g, '<sup>$1</sup>');
 
 function mk(name, parent) {
@@ -60,8 +60,8 @@ function mk(name, parent) {
 }
 function toggle(n) {
   if (n.dup || !n.g.d.length) return;
-  if (!n.kids) n.kids = [...n.g.d].sort((a, b) => (isThm(G[b]?.k) - isThm(G[a]?.k)) || ((G[b]?.t ? 1 : 0) - (G[a]?.t ? 1 : 0)) || a.localeCompare(b)).map(x => mk(x, n));
-  n.open = !n.open; draw();
+  if (!n.kids) n.kids = [...n.g.d].sort((a, b) => ((G[b]?.t ? 1 : 0) - (G[a]?.t ? 1 : 0)) || (isThm(G[b]?.k) - isThm(G[a]?.k)) || a.localeCompare(b)).map(x => mk(x, n));
+  n.open = !n.open; focus = n; draw();
 }
 function start(h) {
   bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', D.headlines[+b.dataset.i] === h));
@@ -90,14 +90,15 @@ function draw() {
     .on('click', function (e, d) { toggle(d.data); info(d.data); });
   n.append('foreignObject').attr('width', CW).attr('height', 56).html(d => {
     const x = d.data, c = areaColor(areaOf(x.name)), last = x.g.h ? '' : x.name.split('.').pop();
-    const words = x.title || x.g.t || last || 'A definition of the library';
+    const bare = !x.title && !x.g.t, words = x.title || x.g.t || last || 'No description in the file';
     const more = !x.open && !x.dup && x.g.d.length ? `<span class="more">+${x.g.d.length}</span>` : (x.dup ? '<span class="more">↺</span>' : '');
-    return `<div xmlns="http://www.w3.org/1999/xhtml" class="card" style="--c:${c}">${more}<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(words)}">${sup(esc(words))}</div><div class="ln">${isThm(x.g.k) ? 'theorem' : 'definition'}</div></div>`;
+    return `<div xmlns="http://www.w3.org/1999/xhtml" class="card" style="--c:${c}">${more}<div class="${bare && last ? 'bare' : ''}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(words)}">${sup(esc(words))}</div><div class="ln">${isThm(x.g.k) ? 'theorem' : 'definition'}${bare && last ? ', Lean name' : ''}</div></div>`;
   });
   // keep the newest opened column in view
   const deepest = d3.max(hier.descendants(), d => d.y);
   const need = deepest + CW + 40 - stage.clientWidth;
-  stage.scrollTo({ left: Math.max(0, need), behavior: 'smooth' });
+  const at = hier.descendants().find(d => d.data === focus) || hier;   // keep the opened card in view, up and down too
+  stage.scrollTo({ left: Math.max(0, need), top: at.x - x0 + 85 < stage.clientHeight ? 0 : at.x - x0 + 45 - stage.clientHeight / 2, behavior: 'auto' });
 }
 function info(n) {
   if (n === root) { showHeadline(); return; }

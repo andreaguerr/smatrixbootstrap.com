@@ -82,3 +82,19 @@ button.pill { font: 600 12.5px var(--sans); border: 1px solid var(--line); backg
 button.pill:hover { border-color: var(--accent); color: var(--accent); }
 button.pill.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 svg text { font-family: var(--sans); fill: var(--ink); }
+
+/* the constellation and the tree fill the window: header, buttons, then picture and panel */
+#bar.heads2 { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; padding: 7px 24px; }
+#bar.heads2 .lead { color: var(--muted); font-weight: 600; }
+#bar.heads2 .pg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+#bar.heads2 .pt { font-size: 11.5px; color: var(--muted); margin-right: 2px; }
+#bar.heads2 .pill { margin: 0; padding: 3px 9px; font-size: 12px; }
+@media (min-width: 901px) {
+  body.view { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  body.view > * { flex: none; }
+  body.view main { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  body.view #stage, body.view #panel { max-height: none; min-height: 0; }
+  body.view.sky #svg { height: 100% !important; }
+}
+body.view .legend { gap: 4px 13px; font-size: 12px; padding: 7px 24px; }
+@media (max-width: 900px) { body.view.sky #svg { height: 70vh !important; } }

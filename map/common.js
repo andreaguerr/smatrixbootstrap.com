@@ -8,7 +8,7 @@ const AREA_GROUP = {
   MomentumAnalyticity: ['Momentum-space analyticity', 'var(--c7)'],
   FluxTube: ['Flux tube S-matrix', 'var(--c8)'],
   Regge: ['Regge theory', 'var(--c9)'],
-  Strip: ['Second line (from hypotheses)', 'var(--hyp)'], StripDist: ['Second line (from hypotheses)', 'var(--hyp)'], Conditional: ['Second line (from hypotheses)', 'var(--hyp)'],
+  Strip: ['From an analyticity domain', 'var(--hyp)'], StripDist: ['From an analyticity domain', 'var(--hyp)'], Conditional: ['From an analyticity domain', 'var(--hyp)'],
 };
 const areaColor = a => (AREA_GROUP[a] || ['', 'var(--muted)'])[1];
 const fmt = n => n.toLocaleString('en-GB');
@@ -18,7 +18,7 @@ function stampText() {
   const m = D.meta;
   return `Data read from the Lean sources at ${m.generated}; Lean's reference index from the build of ${m.indexSnapshot}. ` +
     `The whole library: ${fmt(m.files)} files · ${fmt(m.lines)} lines · ${fmt(m.theorems)} theorems · ${fmt(m.inRootFiles)} files in the lab's main build, ${fmt(m.mapInRootFiles ?? m.inRootFiles)} of them placed on the ladders so far · ` +
-    `${m.sorryFiles} file with an open step (sorry) · ${m.axiomDecls ? m.axiomDecls + ' axiom declarations' : 'no axiom declarations'}.`;
+    `${m.sorryFiles ? m.sorryFiles + ' with an open step (sorry)' : 'no file with an open step (sorry)'} · ${m.axiomDecls ? m.axiomDecls + ' axiom declarations' : 'no axiom declarations'}.`;
 }
 
 function chipsFor(h) {
@@ -28,9 +28,9 @@ function chipsFor(h) {
   else c.push('<span class="chip muted">no statement review found</span>');
   if (h.inRoot) c.push('<span class="chip ok">in the lab\'s main build</span>');
   else c.push('<span class="chip muted">' + (h.ladder === 'J' ? 'not yet in the main build' : 'being written, not yet in the main build') + '</span>');
-  if (h.ladder === 'B') c.push('<span class="chip hyp">from stated hypotheses (second line)</span>');
+  if (h.ladder === 'B') c.push('<span class="chip hyp">from stated hypotheses</span>');
   if (h.ladder === 'A') c.push('<span class="chip ok">from the axioms</span>');
-  if (h.ladder === 'bridge') c.push('<span class="chip bridge">bridge between the two lines</span>');
+  if (h.ladder === 'bridge') c.push('<span class="chip bridge">bridge between the first two ladders</span>');
   return '<div class="chips">' + c.join('') + '</div>';
 }
 
@@ -133,4 +133,22 @@ function miniLadders(svg, o) {
   const a = L.findIndex(([k]) => k === 'A'), b = L.findIndex(([k]) => k === 'B');
   if (a >= 0 && b === a + 1) { const xa = x0(a) + cw, xb = x0(b), ya = mid(7), yb = mid(4);
     mk('path', { d: `M${xa} ${ya} Q${(xa + xb) / 2} ${Math.max(ya, yb) + step * 0.9} ${xb} ${yb}`, fill: 'none', stroke: 'var(--bridge)', 'stroke-width': o.bridge, 'stroke-linecap': 'round' }); }
+}
+
+// ---- the headline theorems as short buttons, grouped by ladder (constellation and tree) ----
+const HEAD_SHORT = {"SMatrix.FreeField.exists_isWightman_one": "the axioms have a model", "SMatrix.Analyticity.pctTheoremOne_of_bundles": "PCT", "SMatrix.Scattering.norm_sFun_le": "|S| ≤ 1", "SMatrix.Strip.coupling_bound_of_mass": "coupling bound", "SMatrix.Conditional.elastic_classification_of_crossing": "classification", "SMatrix.Massless.flux_tube_bound": "γ₃ ≥ −1/768", "SMatrix.StripHalfPlane.halfPlane_theorem": "wedge operators", "SMatrix.ChiralScattering.chiralTriple_complete_trivialScattering_positiveEnergy_hasWaves_not_comm": "free chiral current", "SMatrix.LegFullStripHeadline.exists_differentiableOn_strip_cutoffCurrentVector": "analytic in a strip", "SMatrix.NParticleStates.exists_tendsto_scatApproxN_of_hasResidue": "n-particle states", "SMatrix.WedgeTwistTorus.coe_scatteringIso_twistedTorus": "a model with S ≠ 1", "SMatrix.Regge.Carlson.carlson_eqOn_zero": "Carlson's theorem", "SMatrix.Regge.Legendre.hasSum_legendreP_mul_neumannQ": "Heine's expansion", "SMatrix.Scattering.unitarityBoundOn_of_isBoundaryAmplitude": "the bridge"};
+const LADDER_TITLE = k => (D.ladders[k] || { title: '' }).title;
+function headButtons(lead) {
+  const G = [['A', LADDER_TITLE('A')], ['bridge', ''], ['B', LADDER_TITLE('B')], ['F', LADDER_TITLE('F')], ['J', LADDER_TITLE('J')]];
+  return `<span class="lead">${lead}</span>` + G.map(([k, t]) => {
+    const hs = D.headlines.map((h, i) => [h, i]).filter(([h]) => h.ladder === k);
+    return hs.length ? `<span class="pg">${t ? `<span class="pt">${esc(t)}</span>` : ''}` + hs.map(([h, i]) => `<button class="pill" data-i="${i}" title="${esc(h.title)}">${esc(HEAD_SHORT[h.name] || h.title)}</button>`).join('') + '</span>' : '';
+  }).join('');
+}
+// the full name of a rung: the ladder, the number and the title
+function rungFull(k) {
+  if (!k) return '';
+  const L = D.ladders[k[0]], n = k.slice(1), r = L && L.rungs.find(x => x[0] === n);
+  if (r) return `${L.title}, rung ${n}: ${r[1]}`;
+  return (L ? L.title + ': ' : '') + (RUNG_NAME[k] || '');
 }
